@@ -7,11 +7,11 @@ import { loadEnv } from 'vite'
 import { BLOG_POSTS, PROFILE, PROJECTS } from '../src/data.js'
 import { asset } from '../src/lib/assets.js'
 import { parseContent } from '../src/lib/post-format.js'
-import { SITE, makeAbs, postMetaDescription, relatedPosts, routeSeo } from '../src/seo-core.js'
+import { DEFAULT_SITE_URL, SITE, makeAbs, postMetaDescription, relatedPosts, routeSeo } from '../src/seo-core.js'
 
 const DIST = 'dist'
 const env = loadEnv('production', process.cwd(), '')
-const SITE_URL = (env.VITE_SITE_URL || 'https://anuj-portfolio-rho.vercel.app').replace(/\/$/, '')
+const SITE_URL = (env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, '')
 const abs = makeAbs(SITE_URL)
 
 // Google Analytics 4 Measurement ID (env var VITE_GA_ID takes priority)
@@ -102,6 +102,11 @@ function headTags(seo) {
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:image" content="${esc(img)}" />`,
     `<meta property="og:image:alt" content="${esc(seo.imageAlt || seo.title)}" />`,
+    // Size/type tags only for the default PNG: a post cover is a WebP of another size, and wrong values
+    // make Facebook/LinkedIn crop or reject the preview
+    ...(img === abs(SITE.image)
+      ? [`<meta property="og:image:width" content="${SITE.imageWidth}" />`, `<meta property="og:image:height" content="${SITE.imageHeight}" />`, '<meta property="og:image:type" content="image/png" />']
+      : []),
     ...(type === 'article'
       ? [
           seo.publishedTime ? `<meta property="article:published_time" content="${esc(seo.publishedTime)}" />` : '',
@@ -130,7 +135,7 @@ const postLinks = (posts) =>
 
 function homeBody({ posts, projects }) {
   return wrap(`
-    <h1>${esc(PROFILE.fullName)} — AI Developer &amp; Voice AI Builder from Haryana, India</h1>
+    <h2>${esc(PROFILE.fullName)} — AI Developer &amp; Voice AI Builder from Haryana, India</h2>
     <p>${esc(PROFILE.headline)}.</p>
     <h2>About</h2>
     ${PROFILE.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}

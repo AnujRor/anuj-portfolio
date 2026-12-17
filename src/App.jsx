@@ -4,7 +4,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
 import Preloader from './components/Preloader'
-import { usePath } from './router'
+import { Link, scrollToId, usePath } from './router'
 import { useRouteSeo } from './seo'
 import { useProjects } from './lib/content'
 
@@ -71,7 +71,7 @@ export default function App() {
   // Opening /#projects directly: scroll once the lower sections exist
   useEffect(() => {
     if (!sectionsReady || isBlog || !window.location.hash) return
-    requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView())
+    requestAnimationFrame(() => scrollToId(window.location.hash.slice(1), 'instant'))
   }, [sectionsReady])
 
   // Load decorative components after first paint (desktop only)
@@ -85,9 +85,28 @@ export default function App() {
     return () => { cancelIdleCallback?.(timer); clearTimeout(timer) }
   }, [isBlog, isAdmin])
 
+  // Any other path is a 404 (Vercel serves 404.html for it with a real 404 status)
+  const isHome = path === '/' || path === '/index.html'
+  const isNotFound = !isHome && !isBlog && !isAdmin
+
   // Projects feed the home page's structured data (same cached request the Projects section uses)
   const { data: projects, loading: projectsLoading } = useProjects()
-  useRouteSeo({ path: '/', projects }, !isBlog && !isAdmin && !projectsLoading)
+  useRouteSeo({ path: '/', projects }, isHome && !projectsLoading)
+  useRouteSeo({ path, notFound: true }, isNotFound)
+
+  if (isNotFound) {
+    return (
+      <main className="min-h-screen bg-tech-dark flex flex-col items-center justify-center text-center px-6">
+        <p className="font-exo text-7xl md:text-8xl font-bold text-neon-blue">404</p>
+        <h1 className="font-exo text-2xl md:text-3xl font-bold text-white mt-4">Page not found</h1>
+        <p className="text-light-gray mt-3 max-w-md">This page doesn't exist or was moved. Try the homepage or the blog.</p>
+        <div className="flex flex-wrap gap-4 justify-center mt-8">
+          <Link to="/" className="px-6 py-3 rounded-full bg-neon-blue text-tech-dark font-semibold">Go to homepage</Link>
+          <Link to="/blog" className="px-6 py-3 rounded-full glass text-white font-semibold hover:text-neon-blue transition-colors">Read the blog</Link>
+        </div>
+      </main>
+    )
+  }
 
   if (isAdmin) {
     return (

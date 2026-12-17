@@ -6,12 +6,21 @@ import { blocksPlainText } from './lib/post-format.js'
 
 // Keyword targets: the full name (branded search), "AI developer" / "voice AI developer" + India/Haryana (local
 // intent) and the project names. Titles stay under ~60 characters and descriptions under ~160 so Google shows them whole.
+// Production URL, used when VITE_SITE_URL is not set. The build script and the browser share it, so a
+// preview deployment or localhost never puts its own temporary URL in the canonical tag.
+export const DEFAULT_SITE_URL = 'https://anuj-portfolio-rho.vercel.app'
+
 export const SITE = {
   name: `${PROFILE.fullName} | AI Developer`,
   locale: 'en_IN',
-  defaultTitle: "Hey, I'm Anuj. I Build AI Tools and Use AI for Marketing That Works.",
+  // 54 characters: the name first (branded search), then the main keyword
+  defaultTitle: 'Anuj Ror | AI Developer & Voice AI Builder from Haryana',
+  // 155 characters
   defaultDescription:
-    "I'm Anuj Ror — I build voice AI like AI Dost, and I use AI to run digital marketing that actually converts. Self-taught, Haryana-based, and genuinely obsessed with what AI can do.",
+    'Anuj Ror is a self-taught AI developer from Haryana, India. He builds voice AI like AI Dost and uses AI for digital marketing that converts. See his work.',
+  // Size of the default share image (public/og-image.png); other images get no size tags
+  imageWidth: 1200,
+  imageHeight: 630,
   image: '/og-image.png',
   blogTitle: 'AI & Voice AI Blog: Projects, Tutorials & Lessons',
   blogDescription:
@@ -119,12 +128,13 @@ export const projectsSchema = (siteUrl, projects) => ({
   itemListElement: projects.map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
+    // CreativeWork, not SoftwareApplication: Google checks SoftwareApplication as a "Software App" rich
+    // result and marks every item without offers and a rating as invalid in Search Console
     item: {
-      '@type': 'SoftwareApplication',
+      '@type': 'CreativeWork',
       name: p.title,
       description: p.description || p.longDescription || '',
-      applicationCategory: p.tag || 'AI Application',
-      operatingSystem: 'Web',
+      genre: p.tag || 'AI Application',
       url: /^https?:\/\//.test(p.demoLink || '') ? p.demoLink : `${siteUrl}/#projects`,
       creator: { '@id': `${siteUrl}/#person` },
       ...(p.techStack?.length ? { keywords: p.techStack.join(', ') } : {}),
@@ -153,7 +163,7 @@ export const blogSchema = (siteUrl, posts) => ({
     image: makeAbs(siteUrl)(shareImage(p.cover)),
     datePublished: p.date,
     dateModified: p.updatedAt || p.date,
-    author: { '@id': `${siteUrl}/#person` },
+    author: { '@type': 'Person', '@id': `${siteUrl}/#person`, name: PROFILE.fullName, url: `${siteUrl}/` },
   })),
 })
 

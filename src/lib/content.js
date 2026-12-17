@@ -36,7 +36,7 @@ export const projectFromRow = (r) => ({
   tag: r.tag,
   description: r.description,
   longDescription: r.long_description,
-  images: r.images?.length ? r.images.map(asset) : ['/assets/portfolio-placeholder.svg'],
+  images: r.images?.length ? r.images.map(asset) : ['/assets/portfolio-placeholder.webp'],
   features: r.features || [],
   techStack: r.tech_stack || [],
   demoLink: r.demo_link || '#',

@@ -351,7 +351,10 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 1000px;
 }
-
+/* Set from the first menu jump on (router.jsx scrollToId), so the browser scrolls to real positions */
+.cv-render-all .cv-auto {
+  content-visibility: visible;
+}
 /* Phones: drop the most expensive-to-paint decorations (large blurs, full-screen grain animation) */
 @media (max-width: 767px), (pointer: coarse) {
   .aurora {

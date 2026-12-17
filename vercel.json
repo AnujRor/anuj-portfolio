@@ -3,7 +3,11 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin/:path*", "destination": "/index.html" },
+    { "source": "/blog/:slug", "destination": "/index.html" }
+  ],
   "redirects": [
     { "source": "/blog/anuj", "destination": "/blog/from-harsola-to-ai", "permanent": true },
     { "source": "/blog/blog-automation", "destination": "/blog", "permanent": true }

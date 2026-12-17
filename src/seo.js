@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
-import { SITE, makeAbs, routeSeo } from './seo-core'
+import { DEFAULT_SITE_URL, SITE, makeAbs, routeSeo } from './seo-core'
 
 // Set VITE_SITE_URL (e.g. https://anuj.dev, no trailing slash) in .env.local and in your hosting env.
-// Until then the current origin is used.
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || window.location.origin).replace(/\/$/, '')
+// Until then the production URL is used, never the current origin: a preview or localhost URL as the
+// canonical would tell Google that the real page is a copy.
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, '')
 const abs = makeAbs(SITE_URL)
 
 function upsertMeta(attr, key, content) {
