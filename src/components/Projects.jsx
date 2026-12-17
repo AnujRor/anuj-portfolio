@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, ChevronDown, Camera, ArrowRight, BookOpen, Github } from 'lucide-react'
 import { usePosts, useProjects } from '../lib/content'
@@ -13,6 +13,8 @@ const statusOf = (project) => project.status || (hasDemo(project) ? 'Live' : 'In
 
 // Projects shown before the "See more" button
 const INITIAL_COUNT = 4
+// How long each screenshot stays before the gallery moves on
+const AUTOPLAY_MS = 3500
 
 
 export default function Projects() {
@@ -33,6 +35,32 @@ export default function Projects() {
 
 
   const set = (id, index) => setActive((prev) => ({ ...prev, [id]: index }))
+
+  // Autoplay: each gallery moves to its next screenshot every few seconds and loops back to the
+  // first. Only galleries on screen advance; mouse and touch don't pause or change it.
+  const galleries = useRef({})
+  const shownRef = useRef(shown)
+  shownRef.current = shown
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = setInterval(() => {
+      const vh = window.innerHeight
+      setActive((prev) => {
+        let next = prev
+        for (const p of shownRef.current) {
+          const el = galleries.current[p.id]
+          const n = p.images.length
+          if (!el || n < 2) continue
+          const r = el.getBoundingClientRect()
+          if (r.bottom < 0 || r.top > vh) continue
+          if (next === prev) next = { ...prev }
+          next[p.id] = ((prev[p.id] ?? 0) + 1) % n
+        }
+        return next
+      })
+    }, AUTOPLAY_MS)
+    return () => clearInterval(timer)
+  }, [])
 
   return (
     <section id="projects" className="cv-auto py-28 relative">
@@ -57,7 +85,7 @@ export default function Projects() {
               >
                 <div className="w-full lg:w-1/2">
                   <div className="border-spin relative rounded-3xl overflow-hidden bg-dark-slate/70 transition-transform duration-500 hover:-translate-y-1">
-                    <div className="h-80 sm:h-96 lg:h-[32rem] overflow-hidden relative bg-tech-dark border-b border-neon-blue/20">
+                    <div ref={(el) => (galleries.current[project.id] = el)} className="h-80 sm:h-96 lg:h-[32rem] overflow-hidden relative bg-tech-dark border-b border-neon-blue/20">
                       {project.images.map((img, i) => (
                         <motion.div
                           key={img}

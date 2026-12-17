@@ -342,6 +342,14 @@
   .aurora {
     display: none;
   }
+  /* full-screen grain overlay and backdrop blurs are costly to composite while scrolling */
+  .grain::after {
+    display: none;
+  }
+  .grain [class*='backdrop-blur'] {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
   /* These animate paint-only properties (background-position, a custom property),
      so every frame is a main-thread repaint — keep them static on phones */
   .text-shine,

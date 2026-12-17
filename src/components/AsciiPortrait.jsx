@@ -52,8 +52,10 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
 
     const sample = () => {
       if (!img || !w || !h) return
-      const cols = Math.max(24, Math.floor(w / cell))
-      const rows = Math.max(24, Math.floor(h / (cell * 1.6)))
+      // phones: bigger glyphs = far fewer characters to draw
+      const cellPx = coarse ? cell * 1.35 : cell
+      const cols = Math.max(24, Math.floor(w / cellPx))
+      const rows = Math.max(24, Math.floor(h / (cellPx * 1.6)))
 
       // Crop like object-fit: cover, then zoom toward the face
       const ir = img.width / img.height
@@ -183,7 +185,8 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
       canvas.style.height = h + 'px'
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       sample()
-      if (reduceMotion || !visible) draw(performance.now())
+      // resizing clears the canvas, and the idle loop won't repaint on its own
+      if (reduceMotion || startAt !== Infinity) draw(performance.now())
     }
 
     const draw = (t) => {
@@ -195,7 +198,6 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
       ctx.font = `500 ${(ch * 1.05).toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
       ctx.textBaseline = 'top'
       ctx.textAlign = 'center'
-      const time = t / 1000
       const p = reduceMotion ? 1 : Math.max(0, (t - startAt) / ENTER_MS)
       const crect = canvas.getBoundingClientRect()
       mouse.x = mouse.cx - crect.left
@@ -212,7 +214,7 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
           // entrance progress for this cell: 0 = not here yet, 1 = settled
           const e = p >= 1.2 ? 1 : Math.min(1, Math.max(0, (p - arrive[i]) / 0.35))
           if (e <= 0) continue
-          let b = lum[i] + Math.sin(time * 1.8 + x * 0.3 + y * 0.2) * 0.025
+          let b = lum[i]
           let px = x * cw + cw / 2
           let py = y * ch
           // fly in from the right, easing out
@@ -250,12 +252,22 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
       }
     }
 
+    // Redraw only when something changes: during the entrance and while the pointer moves.
+    // Otherwise the finished portrait just sits there, costing nothing (big win on phones).
+    let lastInput = -Infinity
+    let settled = false
     const loop = (t) => {
       raf = requestAnimationFrame(loop)
-      if (!visible) return
-      const entering = t >= startAt && t - startAt < ENTER_MS * 1.3
-      // smooth during the entrance, then ~30fps (desktop) / ~20fps (phones)
-      if (!entering && t - last < (coarse ? 50 : 33)) return
+      if (!visible || t < startAt) return
+      const entering = t - startAt < ENTER_MS * 1.3
+      const interacting = t - lastInput < 450
+      if (!entering && !interacting) {
+        if (settled) return
+        settled = true // one last clean frame after the entrance / interaction ends
+      } else {
+        settled = false
+        if (t - last < (coarse ? 33 : 16)) return
+      }
       last = t
       draw(t)
     }
@@ -265,9 +277,11 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
       mouse.cx = pt.clientX
       mouse.cy = pt.clientY
       mouse.active = true
+      lastInput = performance.now()
     }
     const onLeave = () => {
       mouse.active = false
+      lastInput = performance.now()
     }
 
     const image = new Image()
@@ -291,10 +305,11 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
       visible = entry.isIntersecting
     })
     io.observe(wrap)
-    window.addEventListener('pointermove', onMove, { passive: true })
-    window.addEventListener('touchmove', onMove, { passive: true })
-    window.addEventListener('touchend', onLeave)
-    document.addEventListener('pointerleave', onLeave)
+    // pointer effect on mouse devices only: on phones, scrolling would keep redrawing the portrait
+    if (!coarse) {
+      window.addEventListener('pointermove', onMove, { passive: true })
+      document.addEventListener('pointerleave', onLeave)
+    }
     if (!reduceMotion) raf = requestAnimationFrame(loop)
 
     return () => {
@@ -303,8 +318,6 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
       ro.disconnect()
       io.disconnect()
       window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('touchmove', onMove)
-      window.removeEventListener('touchend', onLeave)
       document.removeEventListener('pointerleave', onLeave)
     }
   }, [src, cell, delay, active, zoom, focusY])

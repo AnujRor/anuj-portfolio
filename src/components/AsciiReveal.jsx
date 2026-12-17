@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 
 // Overlay that "decodes" a screenshot: it appears as black & white ASCII, then dissolves into the
-// real image underneath. Runs when the image scrolls into view, when `src` changes (next slide)
-// and when the pointer enters the parent. Matches the ASCII portrait in the hero.
+// real image underneath. Runs when the gallery scrolls into view, on every slide change (manual
+// or autoplay). It never reacts to the mouse or touch. Matches the ASCII portrait in the hero.
+// Phones get bigger glyphs and ~30fps so the effect stays smooth without heating the CPU.
 // The parent must be `position: relative`; the real <img> stays visible beneath the canvas.
 
 const RAMP = " .:-=+*#%@"
@@ -13,7 +14,7 @@ export default function AsciiReveal({ src, padding = 8, cell = 6 }) {
   const canvasRef = useRef(null)
   const api = useRef({ play: () => {} })
 
-  // One-time setup: canvas sizing, triggers on view and hover
+  // One-time setup: decode once when the gallery first scrolls into view
   useEffect(() => {
     const canvas = canvasRef.current
     const parent = canvas?.parentElement
@@ -26,18 +27,16 @@ export default function AsciiReveal({ src, padding = 8, cell = 6 }) {
         if (entry.isIntersecting && !seen) {
           seen = true
           api.current.inView = true
-          api.current.play()
+          if (!api.current.played && api.current.play.ready) {
+            api.current.played = true
+            api.current.play()
+          }
         }
       },
       { threshold: 0.4 },
     )
     io.observe(parent)
-    const onEnter = () => api.current.play()
-    parent.addEventListener('pointerenter', onEnter)
-    return () => {
-      io.disconnect()
-      parent.removeEventListener('pointerenter', onEnter)
-    }
+    return () => io.disconnect()
   }, [])
 
   // Per-image: load, sample into a character grid, and expose play()
@@ -45,7 +44,10 @@ export default function AsciiReveal({ src, padding = 8, cell = 6 }) {
     const canvas = canvasRef.current
     if (!canvas || !src) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const coarse = window.matchMedia('(pointer: coarse)').matches
+    const cellPx = coarse ? cell * 1.6 : cell
     const ctx = canvas.getContext('2d')
+    let lastFrame = 0
     let grid = null
     let raf = 0
     let running = false
@@ -71,8 +73,8 @@ export default function AsciiReveal({ src, padding = 8, cell = 6 }) {
       const dh = img.height * s
       const dx = (w - dw) / 2
       const dy = (h - dh) / 2
-      const cols = Math.max(10, Math.floor(dw / cell))
-      const rows = Math.max(10, Math.floor(dh / (cell * 1.6)))
+      const cols = Math.max(10, Math.floor(dw / cellPx))
+      const rows = Math.max(10, Math.floor(dh / (cellPx * 1.6)))
       const off = document.createElement('canvas')
       off.width = cols
       off.height = rows
@@ -93,6 +95,12 @@ export default function AsciiReveal({ src, padding = 8, cell = 6 }) {
 
     const frame = (start) => (t) => {
       const p = (t - start) / DURATION
+      // phones: ~30fps is plenty for a 1.3s effect
+      if (coarse && p < 1 && t - lastFrame < 32) {
+        raf = requestAnimationFrame(frame(start))
+        return
+      }
+      lastFrame = t
       const { w, h, dx, dy, cols, rows, cw, ch, lum, delay } = grid
       ctx.clearRect(0, 0, w, h)
       if (p >= 1) {
@@ -142,10 +150,15 @@ export default function AsciiReveal({ src, padding = 8, cell = 6 }) {
     img.onload = () => {
       if (cancelled) return
       grid = build(img)
+      play.ready = true
       api.current.play = play
-      // a new slide decodes straight away; so does the first image if it was already in view
-      if (api.current.loadedOnce || api.current.inView) play()
-      api.current.loadedOnce = true
+      // every new slide decodes, as long as the gallery is on screen
+      const r = canvas.getBoundingClientRect()
+      const onScreen = r.bottom > 0 && r.top < window.innerHeight
+      if (onScreen && (api.current.inView || api.current.played)) {
+        api.current.played = true
+        play()
+      }
     }
     img.src = src
 
@@ -156,6 +169,7 @@ export default function AsciiReveal({ src, padding = 8, cell = 6 }) {
       api.current.play = () => {}
     }
   }, [src, padding, cell])
+
 
   return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 z-[3] pointer-events-none" />
 }
