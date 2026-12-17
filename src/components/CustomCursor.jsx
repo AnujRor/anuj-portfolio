@@ -56,7 +56,7 @@ export default function CustomCursor() {
       {/* Big soft light that trails the pointer */}
       <motion.div
         className="fixed top-0 left-0 pointer-events-none z-[1] w-[500px] h-[500px] -ml-[250px] -mt-[250px] rounded-full"
-        style={{ x: glowX, y: glowY, background: 'radial-gradient(circle, rgba(0,246,255,0.07), transparent 60%)' }}
+        style={{ x: glowX, y: glowY, background: 'radial-gradient(circle, rgba(255, 255, 255,0.07), transparent 60%)' }}
       />
       <motion.div
         className="fixed top-0 left-0 pointer-events-none z-[9999] rounded-full border-2 border-neon-blue"
@@ -65,13 +65,13 @@ export default function CustomCursor() {
           width: size,
           height: size,
           scale: pressed ? 0.8 : 1,
-          backgroundColor: hovering ? 'rgba(0, 246, 255, 0.15)' : 'rgba(0, 246, 255, 0)',
-          borderColor: hovering ? 'rgba(0, 246, 255, 0.9)' : 'rgba(0, 246, 255, 0.6)',
+          backgroundColor: hovering ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0)',
+          borderColor: hovering ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.6)',
         }}
         transition={{ type: 'spring', stiffness: 300, damping: 22 }}
       />
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9999] w-1.5 h-1.5 rounded-full bg-neon-blue shadow-glow"
+        className="fixed top-0 left-0 pointer-events-none z-[9999] w-1.5 h-1.5 rounded-full bg-neon-blue"
         style={{ x, y, translateX: '-50%', translateY: '-50%' }}
         animate={{ opacity: hovering ? 0 : 1 }}
       />

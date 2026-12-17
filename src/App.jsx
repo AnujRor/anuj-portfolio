@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
 import Preloader from './components/Preloader'
+import WhatsAppButton from './components/WhatsAppButton'
 import { Link, scrollToId, usePath } from './router'
 import { useRouteSeo } from './seo'
 import { useProjects } from './lib/content'
@@ -18,9 +19,8 @@ if (window.location.pathname.startsWith('/blog')) loadBlog()
 const Blog = lazy(loadBlog)
 const HomeSections = lazy(() => import('./components/HomeSections'))
 
-// Heavy decorative components: load after first paint on desktop only
-const Background = lazy(() => import('./components/Background'))
-const CustomCursor = lazy(() => import('./components/CustomCursor'))
+// The animated background and custom cursor were removed in the monochrome redesign
+// (components/Background.jsx and CustomCursor.jsx are kept but no longer loaded).
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll()
@@ -28,7 +28,7 @@ function ScrollProgress() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[3px] origin-left z-[70] bg-gradient-to-r from-neon-blue via-white to-neon-purple shadow-[0_0_12px_rgba(0,246,255,0.8)]"
+      className="fixed top-0 left-0 right-0 h-[3px] origin-left z-[70] bg-white/70"
     />
   )
 }
@@ -73,17 +73,6 @@ export default function App() {
     if (!sectionsReady || isBlog || !window.location.hash) return
     requestAnimationFrame(() => scrollToId(window.location.hash.slice(1), 'instant'))
   }, [sectionsReady])
-
-  // Load decorative components after first paint (desktop only)
-  const [showDecor, setShowDecor] = useState(false)
-  useEffect(() => {
-    if (isBlog || isAdmin || window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768) {
-      setShowDecor(false)
-      return
-    }
-    const timer = requestIdleCallback?.(() => setShowDecor(true)) ?? setTimeout(() => setShowDecor(true), 2000)
-    return () => { cancelIdleCallback?.(timer); clearTimeout(timer) }
-  }, [isBlog, isAdmin])
 
   // Any other path is a 404 (Vercel serves 404.html for it with a real 404 status)
   const isHome = path === '/' || path === '/index.html'
@@ -133,9 +122,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <AnimatePresence>{loading && <Preloader key="preloader" />}</AnimatePresence>
       <div className="overflow-hidden grain relative">
-        {showDecor && <Suspense fallback={null}><Background /></Suspense>}
         <ScrollProgress />
-        {showDecor && <Suspense fallback={null}><CustomCursor /></Suspense>}
         <Navbar path={path} sectionsReady={sectionsReady} />
         <main className="relative z-10 min-h-screen">
           <Hero ready={!loading} />
@@ -146,6 +133,7 @@ export default function App() {
           )}
         </main>
         <Footer />
+        <WhatsAppButton />
       </div>
     </MotionConfig>
   )

@@ -10,7 +10,7 @@ export const EMAILJS_TEMPLATE_ID = 'template_362dvcj'
 // Direct contact — email shows in the Contact section
 export const CONTACT_EMAIL = 'anujror202007@gmail.com'
 // WhatsApp number with country code, digits only (e.g. '919876543210'). Empty = button hidden
-export const WHATSAPP_NUMBER = ''
+export const WHATSAPP_NUMBER = '917015016501'
 // Resume PDF: put the file in public/ (e.g. public/anuj-ror-resume.pdf) and write '/anuj-ror-resume.pdf'. Empty = button hidden
 export const RESUME_URL = ''
 

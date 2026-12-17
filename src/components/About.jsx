@@ -19,8 +19,8 @@ export default function About() {
     <section id="about" className="cv-auto py-28 relative overflow-hidden">
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionTitle index="01" eyebrow="About Anuj Ror" accent="Me">
-          About
+        <SectionTitle index="01" eyebrow="About">
+          A bit about me
         </SectionTitle>
 
         <div className="flex flex-col-reverse md:flex-row items-center gap-12 mb-20">
@@ -40,7 +40,7 @@ export default function About() {
               </motion.p>
             ))}
             <motion.p variants={fadeUp} className="text-lg leading-relaxed">
-              <span className="bg-gradient-to-r from-neon-blue via-white to-neon-purple text-transparent bg-clip-text text-2xl font-bold">
+              <span className="text-white text-2xl font-bold">
                 {about.closing}
               </span>
             </motion.p>
@@ -55,8 +55,6 @@ export default function About() {
           >
             <Tilt max={12}>
               <div className="relative w-64 h-64 md:w-56 md:h-56 lg:w-80 lg:h-80">
-                <div className="absolute inset-0 bg-neon-blue/25 rounded-[2.5rem] blur-2xl -translate-x-3 -translate-y-3" />
-                <div className="absolute inset-0 bg-neon-purple/20 rounded-[2.5rem] blur-2xl translate-x-3 translate-y-3" />
                 <div className="border-spin relative w-full h-full rounded-[2.5rem] p-[3px] bg-dark-slate">
                   <div className="relative w-full h-full rounded-[2.3rem] overflow-hidden">
                     <img src={about.photo} srcSet={photoSrcSet(about.photo)} sizes="(min-width: 1024px) 320px, (min-width: 768px) 224px, 256px" alt={`${PROFILE.fullName}, AI developer and entrepreneur from Harsola, Haryana`} title="Anuj Ror - AI Developer and Voice AI Builder from Haryana, India" width="640" height="640" loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 hover:scale-110" />
@@ -101,13 +99,13 @@ export default function About() {
 
         <div className="max-w-3xl mx-auto">
           <h3 className="text-2xl md:text-3xl font-exo font-bold text-white mb-10 text-center">
-            My <span className="text-neon-blue">Journey</span>
+            My journey
           </h3>
           <div ref={timelineRef} className="relative pl-10">
             <div className="absolute left-[15px] top-0 bottom-0 w-[2px] bg-white/10 rounded-full" />
             <motion.div
               style={{ scaleY: scrollYProgress }}
-              className="absolute left-[15px] top-0 bottom-0 w-[2px] origin-top bg-gradient-to-b from-neon-blue to-neon-purple rounded-full shadow-[0_0_12px_rgba(0,246,255,0.8)]"
+              className="absolute left-[15px] top-0 bottom-0 w-[2px] origin-top bg-white/40 rounded-full"
             />
             {journey.timeline.map((t, i) => (
               <motion.div
@@ -118,11 +116,10 @@ export default function About() {
                 transition={{ duration: 0.6, delay: 0.1 * i }}
                 className="relative mb-8 last:mb-0"
               >
-                <div className="absolute -left-[33px] top-6 w-4 h-4 rounded-full bg-tech-dark border-2 border-neon-blue shadow-glow">
-                  <div className="absolute inset-1 rounded-full bg-neon-blue animate-pulse" />
+                <div className="absolute -left-[33px] top-6 w-4 h-4 rounded-full bg-tech-dark border-2 border-white/30">
                 </div>
-                <div className="group glass rounded-2xl p-5 md:p-6 hover:border-neon-blue/40 transition-all duration-300 hover:translate-x-1">
-                  <span className="inline-block font-exo font-bold text-3xl text-outline group-hover:text-neon-blue transition-colors duration-500 mb-1">
+                <div className="group glass rounded-2xl p-5 md:p-6 hover:border-white/20 transition-colors duration-300">
+                  <span className="inline-block font-mono text-sm text-neon-purple mb-2">
                     {t.year}
                   </span>
                   <p className="text-white/90">{t.text}</p>

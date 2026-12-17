@@ -109,7 +109,7 @@ export default function Navbar({ path = '/', sectionsReady = true }) {
                 <span className="relative flex items-center gap-1.5">
                   {l.icon && <l.icon className="w-3.5 h-3.5" />}
                   {l.name}
-                  {l.page && <span className="w-1.5 h-1.5 rounded-full bg-neon-purple shadow-glow-purple animate-pulse" />}
+                  {l.page && <span className="w-1.5 h-1.5 rounded-full bg-neon-purple animate-pulse" />}
                 </span>
               </Link>
             ))}

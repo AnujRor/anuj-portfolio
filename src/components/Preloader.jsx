@@ -34,7 +34,7 @@ export default function Preloader() {
         <span className="text-neon-blue">/&gt;</span>
       </motion.div>
       <div className="mt-8 w-48 h-[2px] bg-white/10 rounded-full overflow-hidden">
-        <div className="h-full bg-gradient-to-r from-neon-blue to-neon-purple shadow-glow" style={{ width: `${count}%` }} />
+        <div className="h-full bg-white" style={{ width: `${count}%` }} />
       </div>
       <p className="mt-4 font-exo text-sm tracking-[0.4em] text-neon-blue/80">{String(count).padStart(3, '0')}%</p>
     </motion.div>

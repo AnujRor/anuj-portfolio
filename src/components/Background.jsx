@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react'
 
 // Full-page animated background: a dot matrix that ripples like a signal wave,
 // lights up around the cursor, and occasionally fires "data pulses" along the grid.
-const CYAN = [0, 246, 255]
-const PURPLE = [176, 38, 255]
+const CYAN = [255, 255, 255]
+const PURPLE = [230, 120, 70]
 const BUCKETS = 10 // dots are grouped by brightness and drawn in 10 batched fills instead of one call each
 
 export default function Background() {
@@ -199,7 +199,7 @@ export default function Background() {
     return (
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-tech-dark">
         {/* Deep colour wash only - no auroras, no canvas animation */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(0,246,255,0.12),transparent_60%),radial-gradient(ellipse_60%_50%_at_100%_100%,rgba(176,38,255,0.12),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(255, 255, 255,0.12),transparent_60%),radial-gradient(ellipse_60%_50%_at_100%_100%,rgba(230, 120, 70,0.12),transparent_60%)]" />
         {/* Vignette keeps the edges dark so content stays readable */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(5,8,12,0.85)_100%)]" />
       </div>
@@ -209,7 +209,7 @@ export default function Background() {
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-tech-dark">
       {/* Deep colour wash */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(0,246,255,0.12),transparent_60%),radial-gradient(ellipse_60%_50%_at_100%_100%,rgba(176,38,255,0.12),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(255, 255, 255,0.12),transparent_60%),radial-gradient(ellipse_60%_50%_at_100%_100%,rgba(230, 120, 70,0.12),transparent_60%)]" />
       <div className="aurora w-[45vw] h-[45vw] bg-neon-blue/30 -top-[15vw] -left-[10vw]" />
       <div className="aurora w-[40vw] h-[40vw] bg-neon-purple/30 top-[35vh] -right-[15vw]" style={{ animationDelay: '-6s' }} />
       <div className="aurora w-[30vw] h-[30vw] bg-[#0066ff]/25 bottom-[-12vw] left-[25vw]" style={{ animationDelay: '-12s' }} />

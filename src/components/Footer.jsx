@@ -52,7 +52,7 @@ export default function Footer() {
           <Magnetic>
             <Link
               to="/#contact"
-              className="group inline-flex items-center gap-2 self-start md:self-auto rounded-full bg-neon-blue px-7 py-4 font-semibold text-tech-dark hover:shadow-glow transition-shadow duration-300"
+              className="group inline-flex items-center gap-2 self-start md:self-auto rounded-full bg-neon-blue px-7 py-4 font-semibold text-tech-dark hover: transition-shadow duration-300"
             >
               Start a conversation
               <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:rotate-45" />

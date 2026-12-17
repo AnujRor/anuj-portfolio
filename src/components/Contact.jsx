@@ -14,7 +14,7 @@ const SOCIAL_ICONS = {
 }
 
 const inputClass =
-  'bg-tech-dark/60 text-white placeholder:text-gray-500 border border-white/10 rounded-xl p-4 transition-all duration-300 focus:outline-none focus:border-neon-blue focus:bg-tech-dark/90 focus:shadow-[0_0_0_4px_rgba(0,246,255,0.12)] hover:border-neon-blue/40 w-full'
+  'bg-tech-dark/60 text-white placeholder:text-gray-500 border border-white/10 rounded-xl p-4 transition-all duration-300 focus:outline-none focus:border-neon-blue focus:bg-tech-dark/90 focus: hover:border-neon-blue/40 w-full'
 
 export default function Contact() {
   const formRef = useRef(null)
@@ -76,16 +76,11 @@ export default function Contact() {
         <div className="absolute inset-0 opacity-5">
           <div className="h-full w-full bg-[linear-gradient(to_right,#0d1117_1px,transparent_1px),linear-gradient(to_bottom,#0d1117_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_70%,transparent_100%)]" />
         </div>
-        <div className="absolute inset-0 overflow-hidden">
-          {lines.map((line, i) => (
-            <div key={i} className="absolute h-[1px] bg-gradient-to-r from-transparent via-neon-blue to-transparent animate-sweep" style={line} />
-          ))}
-        </div>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionTitle index="06" eyebrow="Hire an AI Developer" accent="Future Together" className="!mb-6">
-          Let's Build the
+        <SectionTitle index="06" eyebrow="Contact" className="!mb-6 text-center">
+          Let's work together
         </SectionTitle>
 
         <motion.p
@@ -123,7 +118,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8 }}
-          className="border-spin glass p-8 md:p-10 rounded-3xl shadow-[0_30px_100px_-30px_rgba(0,246,255,0.35)] relative overflow-hidden max-w-xl mx-auto"
+          className="border-spin glass p-8 md:p-10 rounded-3xl relative overflow-hidden max-w-xl mx-auto"
         >
 
           <form ref={formRef} onSubmit={handleSubmit} className="grid gap-6">
@@ -161,7 +156,6 @@ export default function Contact() {
                 whileTap={{ scale: 0.98 }}
                 className="relative group w-full py-4 bg-neon-blue text-tech-dark rounded-xl font-bold hover:bg-neon-blue/90 transition-all duration-300 border border-neon-blue overflow-hidden"
               >
-                <div className="absolute inset-0 rounded-md blur-md bg-neon-blue opacity-0 group-hover:opacity-20 transition-opacity duration-300" />
                 <div className="absolute top-0 left-0 w-full h-full bg-white/20 transform -skew-x-20 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                 <span className="relative flex items-center justify-center">
                   {sending ? (
@@ -198,7 +192,7 @@ export default function Contact() {
                       rel="noopener noreferrer"
                       aria-label={s.type}
                       whileHover={{ rotate: -8 }}
-                      className="flex w-11 h-11 items-center justify-center rounded-full glass text-gray-300 hover:text-tech-dark hover:bg-neon-blue hover:shadow-glow transition-colors duration-300"
+                      className="flex w-11 h-11 items-center justify-center rounded-full glass text-gray-300 hover:text-tech-dark hover:bg-neon-blue hover: transition-colors duration-300"
                     >
                       <Icon className="w-5 h-5" />
                     </motion.a>

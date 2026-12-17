@@ -18,23 +18,10 @@ export default function Vision() {
 
   return (
     <section id="vision" className="cv-auto min-h-screen flex items-center justify-center relative py-28 overflow-hidden">
-      <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(0,246,255,0.06),rgba(5,8,12,0.7)_70%)]">
-        <div className="absolute inset-0 circuit-pattern opacity-10 animate-circuit-glow" />
-        <div className="absolute inset-0 bg-radial-gradient" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <div
-              key={i}
-              className="absolute border border-neon-blue/20 rounded-full animate-ring"
-              style={{ width: `${(i + 1) * 15}%`, height: `${(i + 1) * 15}%`, animationDuration: `${20 + i * 5}s` }}
-            />
-          ))}
-        </div>
-      </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <SectionTitle index="05" eyebrow="Manifesto" accent="Vision" className="!mb-20">
-          My
+        <SectionTitle index="05" eyebrow="Principles" className="!mb-20">
+          How I work
         </SectionTitle>
 
         <div className="flex flex-col items-center space-y-10 mb-16">
@@ -47,12 +34,6 @@ export default function Vision() {
               viewport={{ once: true, amount: 0.5 }}
             >
               <div className="relative">
-                <div
-                  className="absolute inset-0 blur-md text-neon-blue opacity-30 pointer-events-none font-bold text-center text-[clamp(1.35rem,6.5vw,1.5rem)] md:text-3xl lg:text-5xl"
-                  aria-hidden
-                >
-                  {statement}
-                </div>
                 <h3
                   className={`font-exo font-bold text-white tracking-wide inline-block max-w-full text-[clamp(1.35rem,6.5vw,1.5rem)] md:text-3xl lg:text-5xl ${
                     row % 2 === 0 ? '' : 'text-neon-blue'
@@ -97,10 +78,9 @@ export default function Vision() {
           className="relative mt-12 flex justify-center"
         >
           <Magnetic className="relative">
-          <div className="absolute inset-0 blur-lg bg-neon-blue opacity-30 rounded-full scale-110" />
           <a
             href="#contact"
-            className="relative inline-flex items-center px-8 py-4 bg-tech-dark text-neon-blue rounded-full font-semibold border border-neon-blue transition-all duration-300 overflow-hidden group hover:shadow-glow-intense"
+            className="relative inline-flex items-center px-8 py-4 bg-tech-dark text-neon-blue rounded-full font-semibold border border-neon-blue transition-all duration-300 overflow-hidden group hover:"
           >
             <div className="absolute top-0 left-0 w-full h-full bg-neon-blue/10 skew-x-[-20deg] transform -translate-x-full group-hover:translate-x-[200%] transition-all duration-1000" />
             <span className="relative z-10">{capabilities.visionButton}</span>

@@ -10,12 +10,14 @@
     --input: 20 5.9% 90%;
     --ring: 240 4.9% 83.9%;
     --radius: 0.5rem;
-    --neon-blue: 183 100% 50%;
-    --neon-purple: 285 100% 57%;
-    --neon-green: 130 100% 54%;
-    --tech-dark: 212 31% 6%;
-    --dark-slate: 216 15% 12%;
-    --light-gray: 0 0% 88%;
+    /* Monochrome palette. Token names are historical: "neon-blue" is now the warm off-white
+       primary, "neon-purple" a single muted orange accent used sparingly. */
+    --neon-blue: 40 18% 90%;
+    --neon-purple: 18 80% 58%;
+    --neon-green: 142 45% 50%;
+    --tech-dark: 0 0% 4%;
+    --dark-slate: 0 0% 9%;
+    --light-gray: 0 0% 72%;
   }
 
   * {
@@ -35,31 +37,18 @@
 
 @layer components {
   .circuit-pattern {
-    background-image:
-      radial-gradient(var(--neon-blue) 1px, transparent 1px),
-      linear-gradient(to right, rgba(0, 246, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 246, 255, 0.05) 1px, transparent 1px);
-    background-size: 30px 30px, 15px 15px, 15px 15px;
+    background-image: none;
   }
 
+  /* Gradient text and glows are gone: plain colour reads as designed, not generated */
   .text-gradient {
-    background: linear-gradient(90deg, hsl(var(--neon-blue)), #ffffff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-fill-color: transparent;
+    color: hsl(var(--neon-blue));
   }
 
-  .shadow-glow {
-    box-shadow: 0 0 10px 2px #00f6ff80;
-  }
-
-  .shadow-glow-intense {
-    box-shadow: 0 0 15px 5px #00f6ffb3;
-  }
-
+  .shadow-glow,
+  .shadow-glow-intense,
   .shadow-glow-purple {
-    box-shadow: 0 0 10px 2px #b026ff80;
+    box-shadow: none;
   }
 
   .timeline-container {
@@ -90,7 +79,6 @@
     height: 12px;
     border-radius: 50%;
     background-color: hsl(var(--neon-blue));
-    box-shadow: 0 0 10px hsl(var(--neon-blue));
   }
 
   .timeline-content {
@@ -100,7 +88,7 @@
 
 @layer utilities {
   .cursor {
-    border: 2px solid #00f6ff;
+    border: 2px solid #ffffff;
     border-radius: 50%;
     position: fixed;
     transform: translate(-50%, -50%);
@@ -117,7 +105,7 @@
     pointer-events: none;
     z-index: 9999;
     border-radius: 50%;
-    background-color: #00f6ff;
+    background-color: #ffffff;
     transition: all 0.1s ease;
   }
 }
@@ -179,7 +167,7 @@
 /* ---------- 2026 polish ---------- */
 
 ::selection {
-  background: hsl(var(--neon-blue) / 0.3);
+  background: hsl(var(--neon-purple) / 0.35);
   color: #fff;
 }
 
@@ -190,7 +178,7 @@
   background: hsl(var(--tech-dark));
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(hsl(var(--neon-blue)), hsl(var(--neon-purple)));
+  background: hsl(0 0% 22%);
   border-radius: 8px;
 }
 
@@ -201,7 +189,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.05;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -209,6 +197,7 @@
 .aurora {
   position: absolute;
   border-radius: 9999px;
+  display: none; /* coloured aurora blobs removed */
   filter: blur(90px);
   opacity: 0.35;
   pointer-events: none;
@@ -221,14 +210,9 @@
   100% { transform: translate(-6%, 6%) scale(0.95); }
 }
 
-/* Animated shine gradient text */
+/* Formerly animated shine gradient text; now a quiet, solid emphasis colour */
 .text-shine {
-  background: linear-gradient(110deg, hsl(var(--neon-blue)) 0%, #ffffff 25%, hsl(var(--neon-blue)) 45%, hsl(var(--neon-purple)) 70%, hsl(var(--neon-blue)) 100%);
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shine 6s linear infinite;
+  color: hsl(var(--neon-blue));
 }
 
 @keyframes shine {
@@ -252,11 +236,11 @@
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: conic-gradient(from var(--angle), transparent 0%, hsl(var(--neon-blue)) 10%, transparent 25%, transparent 50%, hsl(var(--neon-purple)) 60%, transparent 75%);
+  /* static hairline instead of a spinning two-colour gradient */
+  background: hsl(0 0% 100% / 0.1);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: spin-angle 5s linear infinite;
   z-index: 5;
   pointer-events: none;
 }
@@ -281,11 +265,9 @@
   mask-composite: exclude;
 }
 
-/* Glassy surface */
+/* Surface: flat, solid card instead of frosted glass */
 .glass {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  background: hsl(0 0% 7%);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -306,7 +288,7 @@
 
 /* Outline text */
 .text-outline {
-  -webkit-text-stroke: 1px hsl(var(--neon-blue) / 0.35);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
   color: transparent;
 }
 
@@ -395,7 +377,7 @@ body.blog-mode ::-webkit-scrollbar-thumb {
 }
 
 .animate-shimmer {
-  background: linear-gradient(90deg, #00f6ff00, #00f6ff33, #00f6ff4d, #00f6ff33, #00f6ff00);
+  background: linear-gradient(90deg, #ffffff00, #ffffff14, #ffffff1f, #ffffff14, #ffffff00);
   background-size: 200% 100%;
   animation: shimmer 4s infinite;
 }
@@ -410,7 +392,7 @@ body.blog-mode ::-webkit-scrollbar-thumb {
 .perf-lite .glass {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: rgba(22, 27, 34, 0.88);
+  background: hsl(0 0% 7%);
 }
 .perf-lite .grain *,
 .perf-lite .grain *::before,

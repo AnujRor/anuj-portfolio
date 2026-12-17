@@ -1,71 +1,33 @@
 import { useRef } from 'react'
 import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate } from 'framer-motion'
 
-// Section heading with a small eyebrow label and word-by-word blur reveal
+// Section heading: small mono index/label above a plain, left-leaning title
 export function SectionTitle({ eyebrow, index, children, accent, className = '', as: Heading = 'h2' }) {
-  const words = String(children).split(' ')
   return (
-    <div className={`text-center mb-16 ${className}`}>
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.6 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className={`mb-14 ${className}`}
+    >
       {eyebrow && (
-        <div className="flex items-center justify-center gap-4 mb-5">
-          <motion.span
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden sm:block h-px w-16 origin-right bg-gradient-to-l from-neon-blue/60 to-transparent"
-          />
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neon-blue/30 bg-neon-blue/5 text-neon-blue text-xs font-semibold tracking-[0.25em] uppercase"
-          >
-            {index ? <span className="text-white/50 font-exo">{index}</span> : <span className="w-1.5 h-1.5 rounded-full bg-neon-blue animate-pulse" />}
-            {index && <span className="w-3 h-px bg-neon-blue/50" />}
-            {eyebrow}
-          </motion.div>
-          <motion.span
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden sm:block h-px w-16 origin-left bg-gradient-to-r from-neon-blue/60 to-transparent"
-          />
-        </div>
+        <p className="inline-flex items-center gap-3 mb-4 font-mono text-xs uppercase tracking-[0.18em] text-white/45">
+          {index && <span className="text-neon-purple">{index}</span>}
+          <span className="h-px w-8 bg-white/20" />
+          {eyebrow}
+        </p>
       )}
-      <Heading className="font-exo text-3xl md:text-4xl lg:text-5xl font-bold text-white">
-        {words.map((w, i) => (
-          <motion.span
-            key={i}
-            initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-block mr-[0.25em]"
-          >
-            {w}
-          </motion.span>
-        ))}
-        {accent && (
-          <motion.span
-            initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: words.length * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-block text-shine"
-          >
-            {accent}
-          </motion.span>
-        )}
+      <Heading className="font-exo text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
+        {children}
+        {accent && <span className="text-white/50"> {accent}</span>}
       </Heading>
-    </div>
+    </motion.div>
   )
 }
 
 // Card with a radial glow that follows the mouse
-export function SpotlightCard({ children, className = '', color = '0, 246, 255', ...rest }) {
+export function SpotlightCard({ children, className = '', color = '255, 255, 255', ...rest }) {
   const x = useMotionValue(-200)
   const y = useMotionValue(-200)
   const bg = useMotionTemplate`radial-gradient(260px circle at ${x}px ${y}px, rgba(${color}, 0.16), transparent 70%)`

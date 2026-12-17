@@ -74,8 +74,9 @@ AI Dost is more than an assistant — it's a friend who is always there for you.
 It talks, listens, understands, and helps you with almost anything — just like a real friend.
 Built with the latest AI voice and language models, it learns your preferences and behaves naturally.
 Next, every model will be custom-trained to deliver ultra-realistic, empathetic interactions.`,
-    mainImage: '/assets/ai-dost-voice-ai-anuj-ror-cover.webp',
-    images: ['/assets/ai-dost-voice-ai-anuj-ror-screenshot-1.webp', '/assets/ai-dost-voice-ai-anuj-ror-screenshot-2.webp', '/assets/ai-dost-voice-ai-anuj-ror-screenshot-3.webp', '/assets/ai-dost-voice-ai-anuj-ror-screenshot-4.webp'],
+    // Real screenshots, same files the live site serves from Supabase storage
+    mainImage: 'https://ibyllydtlizqujqlviru.supabase.co/storage/v1/object/public/media/projects/ai-dost-screenshot-vd0o.webp',
+    images: ['https://ibyllydtlizqujqlviru.supabase.co/storage/v1/object/public/media/projects/ai-dost-screenshot-vd0o.webp', 'https://ibyllydtlizqujqlviru.supabase.co/storage/v1/object/public/media/projects/ai-dost-screenshot-6z8g.webp', 'https://ibyllydtlizqujqlviru.supabase.co/storage/v1/object/public/media/projects/ai-dost-screenshot-j3ca.webp'],
     tag: 'Flagship',
     tagColor: 'neon-blue',
     techStack: [
@@ -101,8 +102,8 @@ Next, every model will be custom-trained to deliver ultra-realistic, empathetic 
 Ozy Sneakers is a full e-commerce website built to make sneaker shopping effortless.
 Browse the latest kicks, get AI-powered style suggestions, and complete secure one-click checkouts.
 From hot drops to classic fits, Ozy Sneakers brings the sneaker culture to your doorstep.`,
-    mainImage: '/assets/ozy-sneakers-ecommerce-anuj-ror-cover.webp',
-    images: ['/assets/ozy-sneakers-ecommerce-anuj-ror-screenshot-1.webp', '/assets/ozy-sneakers-ecommerce-anuj-ror-screenshot-2.webp', '/assets/ozy-sneakers-ecommerce-anuj-ror-screenshot-3.webp', '/assets/ozy-sneakers-ecommerce-anuj-ror-screenshot-4.webp'],
+    mainImage: 'https://ibyllydtlizqujqlviru.supabase.co/storage/v1/object/public/media/projects/ozy-sneakers-screenshot-gliw.webp',
+    images: ['https://ibyllydtlizqujqlviru.supabase.co/storage/v1/object/public/media/projects/ozy-sneakers-screenshot-gliw.webp', 'https://ibyllydtlizqujqlviru.supabase.co/storage/v1/object/public/media/projects/ozy-sneakers-screenshot-6uqw.webp', 'https://ibyllydtlizqujqlviru.supabase.co/storage/v1/object/public/media/projects/ozy-sneakers-screenshot-77zs.webp', 'https://ibyllydtlizqujqlviru.supabase.co/storage/v1/object/public/media/projects/ozy-sneakers-screenshot-jnou.webp'],
     tag: 'E-Commerce',
     tagColor: 'purple-500',
     techStack: [

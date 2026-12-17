@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, ChevronDown, Camera, ArrowRight, BookOpen, G
 import { usePosts, useProjects } from '../lib/content'
 import { Link } from '../router'
 import { SectionTitle, SpotlightCard, Magnetic } from './fx'
+import AsciiReveal from './AsciiReveal'
 
 const hasDemo = (project) => /^https?:\/\//.test(project.demoLink || '')
 const hasRepo = (project) => /^https?:\/\//.test(project.repoLink || '')
@@ -37,8 +38,8 @@ export default function Projects() {
     <section id="projects" className="cv-auto py-28 relative">
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionTitle index="03" eyebrow="AI & Voice AI Projects" accent="AI Innovations">
-          My
+        <SectionTitle index="03" eyebrow="Work">
+          Things I've built
         </SectionTitle>
 
         <div className="space-y-28">
@@ -55,9 +56,8 @@ export default function Projects() {
                 className={`flex flex-col ${idx % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 lg:gap-16 items-center`}
               >
                 <div className="w-full lg:w-1/2">
-                  <div className="border-spin relative rounded-3xl overflow-hidden bg-dark-slate/70 shadow-[0_20px_80px_-20px_rgba(0,246,255,0.25)] transition-transform duration-500 hover:-translate-y-1">
+                  <div className="border-spin relative rounded-3xl overflow-hidden bg-dark-slate/70 transition-transform duration-500 hover:-translate-y-1">
                     <div className="h-80 sm:h-96 lg:h-[32rem] overflow-hidden relative bg-tech-dark border-b border-neon-blue/20">
-                      <div className="absolute inset-0 bg-gradient-to-b from-neon-blue/5 to-transparent opacity-50" />
                       {project.images.map((img, i) => (
                         <motion.div
                           key={img}
@@ -70,6 +70,7 @@ export default function Projects() {
                           <img src={img} alt={`${project.title} by Anuj Ror — ${project.tag} project screenshot ${i + 1}`} title={`${project.title} - Built by Anuj Ror`} loading="lazy" decoding="async" width="1200" height="800" className="w-full h-full object-contain p-2" />
                         </motion.div>
                       ))}
+                      <AsciiReveal src={project.images[current]} />
 
                       <button
                         onClick={() => set(project.id, (current - 1 + count) % count)}
@@ -179,7 +180,7 @@ export default function Projects() {
                               viewport={{ once: true }}
                               transition={{ delay: 0.4 + i * 0.05 }}
                               whileHover={{ y: -3 }}
-                              className="bg-tech-dark/70 text-sm px-3 py-1 rounded-full text-white border border-neon-blue/30 hover:border-neon-blue hover:shadow-glow transition-[border-color,box-shadow]"
+                              className="bg-tech-dark/70 text-sm px-3 py-1 rounded-full text-white border border-neon-blue/30 hover:border-neon-blue hover: transition-[border-color,box-shadow]"
                             >
                               {t}
                             </motion.span>
@@ -195,7 +196,7 @@ export default function Projects() {
                           {...(hasDemo(project)
                             ? { href: project.demoLink, target: '_blank', rel: 'noopener noreferrer' }
                             : { href: '#contact' })}
-                          className="group relative inline-flex items-center px-6 py-3 bg-neon-blue text-tech-dark rounded-full font-semibold overflow-hidden text-sm md:text-base shadow-[0_0_25px_rgba(0,246,255,0.3)]"
+                          className="group relative inline-flex items-center px-6 py-3 bg-neon-blue text-tech-dark rounded-full font-semibold overflow-hidden text-sm md:text-base"
                         >
                           <span className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
                           <span className="relative">{hasDemo(project) ? 'View Live Demo' : 'Ask About This Project'}</span>
@@ -235,7 +236,7 @@ export default function Projects() {
               type="button"
               onClick={toggleAll}
               aria-expanded={showAll}
-              className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full glass border border-neon-blue/40 text-white font-semibold hover:text-neon-blue hover:border-neon-blue hover:shadow-glow transition-[color,border-color,box-shadow]"
+              className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full glass border border-neon-blue/40 text-white font-semibold hover:text-neon-blue hover:border-neon-blue hover: transition-[color,border-color,box-shadow]"
             >
               {showAll ? 'Show less' : `See more projects (${hidden})`}
               <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${showAll ? 'rotate-180' : 'group-hover:translate-y-0.5'}`} />

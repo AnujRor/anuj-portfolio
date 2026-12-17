@@ -33,8 +33,8 @@ export default function Services() {
   return (
     <section id="services" className="cv-auto py-28 relative">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionTitle index="04" eyebrow="What I Can Build For You" accent="Services">
-          My
+        <SectionTitle index="04" eyebrow="Services">
+          What I can build for you
         </SectionTitle>
 
         <div className="grid sm:grid-cols-2 gap-5 max-w-5xl mx-auto">
@@ -46,7 +46,7 @@ export default function Services() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ delay: i * 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <SpotlightCard color={i % 2 ? '176, 38, 255' : '0, 246, 255'} className="h-full rounded-3xl glass p-6 md:p-8">
+              <SpotlightCard color={i % 2 ? '230, 120, 70' : '255, 255, 255'} className="h-full rounded-3xl glass p-6 md:p-8">
                 <div className="relative">
                   <div className="w-12 h-12 mb-5 rounded-2xl flex items-center justify-center text-neon-blue border border-neon-blue/30 bg-neon-blue/5">
                     <s.icon className="w-6 h-6" />

@@ -66,8 +66,8 @@ export default function Skills() {
   return (
     <section id="skills" className="cv-auto py-28 relative">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <SectionTitle index="02" eyebrow="AI Tools & Tech Stack" accent="Capabilities">
-          My
+        <SectionTitle index="02" eyebrow="Stack">
+          Tools I build with
         </SectionTitle>
 
         <motion.div variants={container} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5 mb-24">
@@ -77,11 +77,10 @@ export default function Skills() {
             return (
               <motion.div key={i} variants={item} whileHover={{ y: -6 }} whileTap={{ scale: 0.97 }} onClick={() => setActive(showName ? null : i)} className="clickable">
                 <SpotlightCard
-                  color={i % 2 ? '176, 38, 255' : '0, 246, 255'}
+                  color={i % 2 ? '230, 120, 70' : '255, 255, 255'}
                   className="h-full rounded-2xl glass p-6 flex flex-col items-center justify-center text-center overflow-hidden min-h-[150px] cursor-pointer"
                 >
-                  <div className="relative mb-4 animate-float-sm" style={{ animationDelay: `${i * 0.2}s` }}>
-                    <div className="absolute inset-0 rounded-2xl bg-neon-blue/30 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  <div className="relative mb-4">
                     {s.image ? (
                       <div className="relative w-14 h-14 bg-white rounded-2xl flex items-center justify-center p-2 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
                         <img src={s.image} alt={s.name} loading="lazy" decoding="async" width="36" height="36" className="w-9 h-9 object-contain" onError={(e) => { e.currentTarget.parentElement.style.display = 'none' }} />
