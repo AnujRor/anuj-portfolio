@@ -4,6 +4,7 @@ import { RESUME_URL } from '../config'
 import { PROFILE } from '../data'
 import { photoSrcSet, useSiteContent } from '../lib/content'
 import AsciiPortrait from './AsciiPortrait'
+import RoleFlip from './RoleFlip'
 
 const rise = { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } } }
 
@@ -25,24 +26,30 @@ export default function Hero({ ready = true }) {
             initial="hidden"
             animate={show}
             variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } } }}
-            className="w-full lg:w-1/2 text-center lg:text-left"
+            className="w-full lg:w-1/2 text-center lg:text-left lg:pl-12 xl:pl-20"
           >
-            <motion.p variants={rise} className="inline-flex items-center gap-2.5 mb-8 font-mono text-xs uppercase tracking-[0.18em] text-light-gray">
-              <span className="h-2 w-2 rounded-full bg-neon-green" />
-              {hero.badge}
+            <motion.p variants={rise} className="inline-flex items-center gap-2.5 mb-8 font-mono text-xs uppercase tracking-[0.18em] text-light-gray text-left">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-neon-green" />
+              <span className="text-balance">{hero.badge}</span>
             </motion.p>
 
-            <motion.h1 variants={rise} className="font-exo text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-white leading-[0.95] mb-6">
+            <motion.h1 variants={rise} className="font-exo text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-white leading-[0.95] mb-5">
               {PROFILE.fullName}
               <span className="sr-only"> — AI Developer &amp; Voice AI Builder from Haryana, India</span>
             </motion.h1>
 
-            <motion.p variants={rise} className="text-xl md:text-2xl text-light-gray leading-snug max-w-xl mx-auto lg:mx-0 mb-4">
+            <motion.div variants={rise}>
+              <RoleFlip roles={PROFILE.roles} start={ready} />
+            </motion.div>
+
+            <motion.p variants={rise} className="text-xl md:text-2xl text-light-gray leading-snug max-w-xl mx-auto lg:mx-0 mb-4 text-balance">
               {hero.headline}
             </motion.p>
 
-            <motion.p variants={rise} className="font-mono text-xs uppercase tracking-[0.18em] text-white/40 mb-10">
-              Harsola, Haryana · Self-taught · Voice AI
+            <motion.p variants={rise} className="font-mono text-xs uppercase tracking-[0.18em] text-white/40 mb-10 text-balance">
+              {['Kaithal, India', 'Self-taught', 'Voice AI'].map((s, k) => (
+                <span key={s}>{k > 0 && ' · '}<span className="whitespace-nowrap">{s}</span></span>
+              ))}
             </motion.p>
 
             <motion.div variants={rise} className="flex flex-wrap gap-3 justify-center lg:justify-start">
@@ -80,6 +87,7 @@ export default function Hero({ ready = true }) {
                 alt={`${PROFILE.fullName}, AI developer and voice AI builder from India`}
                 title="Anuj Ror - AI Developer and Voice AI Builder from Haryana, India"
                 eager
+                replayEvery={20000}
                 active={ready}
                 delay={350}
                 cell={3}

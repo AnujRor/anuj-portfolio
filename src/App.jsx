@@ -121,7 +121,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence>{loading && <Preloader key="preloader" />}</AnimatePresence>
-      <div className="overflow-hidden grain relative">
+      <div className="overflow-hidden supports-[overflow:clip]:overflow-clip grain relative">
         <ScrollProgress />
         <Navbar path={path} sectionsReady={sectionsReady} />
         <main className="relative z-10 min-h-screen">

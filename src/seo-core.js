@@ -81,7 +81,7 @@ export const personSchema = (siteUrl) => ({
   hasOccupation: { '@type': 'Occupation', name: 'AI Developer', occupationLocation: { '@type': 'Country', name: 'India' } },
   description: SITE.defaultDescription,
   nationality: { '@type': 'Country', name: 'India' },
-  address: { '@type': 'PostalAddress', addressLocality: 'Harsola', addressRegion: 'Haryana', addressCountry: 'IN' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Kaithal', addressRegion: 'Haryana', addressCountry: 'IN' },
   knowsAbout: [
     'Artificial Intelligence',
     'Voice AI',

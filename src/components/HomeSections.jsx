@@ -3,6 +3,7 @@ import About from './About'
 import Skills from './Skills'
 import Projects from './Projects'
 import Services from './Services'
+import Websites from './Websites'
 import Vision from './Vision'
 import Contact from './Contact'
 
@@ -19,6 +20,7 @@ export default function HomeSections({ onReady }) {
       <Skills />
       <Projects />
       <Services />
+      <Websites />
       <Vision />
       <Contact />
     </>

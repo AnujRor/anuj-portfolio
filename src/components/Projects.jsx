@@ -168,10 +168,13 @@ export default function Projects() {
                           {project.tag}
                         </span>
                       </div>
-                      <p className={`inline-flex items-center gap-2 mb-4 text-xs font-semibold tracking-wider uppercase ${statusOf(project) === 'Live' ? 'text-neon-green' : 'text-amber-300'}`}>
-                        <span className={`w-2 h-2 rounded-full ${statusOf(project) === 'Live' ? 'bg-neon-green' : 'bg-amber-300'}`} />
-                        {statusOf(project)}
-                      </p>
+                      {/* only "Live" is shown: "In development" / "Planned" badges are hidden on purpose */}
+                      {statusOf(project) === 'Live' && (
+                        <p className="inline-flex items-center gap-2 mb-4 text-xs font-semibold tracking-wider uppercase text-neon-green">
+                          <span className="w-2 h-2 rounded-full bg-neon-green" />
+                          Live
+                        </p>
+                      )}
                       <p className="text-light-gray text-lg mb-6 whitespace-pre-line">{project.longDescription || project.description}</p>
 
                       {/* Projects synced from GitHub may have no features / stack; skip the empty headings */}

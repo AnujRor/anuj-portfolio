@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 // Living ASCII portrait: the photo is redrawn as black & white monospace characters on a canvas.
 // Entrance: characters stream in from the right and "decode" from random glyphs into the face.
 // Afterwards they gently shimmer, and glyphs near the pointer scramble and push away.
+// With replayEvery (ms) the entrance plays again on a timer while the portrait is on screen.
 // The real <img> stays in the DOM (invisible) for search engines, and is shown if the canvas fails.
 
 // dark -> bright (drawn white on a dark page, so dense glyphs = bright areas)
@@ -25,7 +26,7 @@ function silhouette(x, y) {
   return Math.max(head, body) * bottom
 }
 
-export default function AsciiPortrait({ src, srcSet, sizes, alt, title, className = '', cell = 4, eager = false, delay = 300, active = true, zoom = 1, focusY = 0.5 }) {
+export default function AsciiPortrait({ src, srcSet, sizes, alt, title, className = '', cell = 4, eager = false, delay = 300, active = true, zoom = 1, focusY = 0.5, replayEvery = 0 }) {
   const wrapRef = useRef(null)
   const canvasRef = useRef(null)
   const [failed, setFailed] = useState(false)
@@ -162,15 +163,19 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
         lum[i] = v * silhouette(nx, ny)
       }
 
-      // Entrance: each cell gets an arrival time (right side first) and a scrambled start glyph
-      const arrive = new Float32Array(n)
-      const glitch = new Uint8Array(n)
-      for (let i = 0; i < n; i++) {
-        const x = i % cols
-        arrive[i] = (1 - x / cols) * 0.55 + Math.random() * 0.25
+      grid = { cols, rows, lum, mask, arrive: new Float32Array(n), glitch: new Uint8Array(n) }
+      shuffleEntrance()
+    }
+
+    // Entrance: each cell gets an arrival time (right side first) and a scrambled start glyph.
+    // Re-rolled on every replay so each one looks a little different.
+    const shuffleEntrance = () => {
+      if (!grid) return
+      const { cols, arrive, glitch } = grid
+      for (let i = 0; i < arrive.length; i++) {
+        arrive[i] = (1 - (i % cols) / cols) * 0.55 + Math.random() * 0.25
         glitch[i] = (Math.random() * GLITCH.length) | 0
       }
-      grid = { cols, rows, lum, mask, arrive, glitch }
     }
 
     const resize = () => {
@@ -299,6 +304,18 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
     image.onerror = () => setFailed(true)
     image.src = src
 
+    // Replay the entrance every `replayEvery` ms, but only when someone can see it
+    // (portrait on screen, tab in front), so it never burns battery in the background.
+    let replay = 0
+    if (replayEvery > 0 && !reduceMotion) {
+      replay = setInterval(() => {
+        if (!grid || startAt === Infinity || !visible || document.hidden) return
+        shuffleEntrance()
+        startAt = performance.now()
+        settled = false
+      }, replayEvery)
+    }
+
     const ro = new ResizeObserver(resize)
     ro.observe(wrap)
     const io = new IntersectionObserver(([entry]) => {
@@ -315,12 +332,13 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
     return () => {
       cancelAnimationFrame(raf)
       clearTimeout(timer)
+      clearInterval(replay)
       ro.disconnect()
       io.disconnect()
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', onLeave)
     }
-  }, [src, cell, delay, active, zoom, focusY])
+  }, [src, cell, delay, active, zoom, focusY, replayEvery])
 
   return (
     <div ref={wrapRef} className={`relative w-full h-full ${className}`}>

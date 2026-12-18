@@ -1,8 +1,8 @@
-import { useRef } from 'react'
-import { motion, useScroll } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Quote } from 'lucide-react'
 import { PROFILE } from '../data'
 import { SectionTitle, Tilt } from './fx'
+import Journey from './Journey'
 import { photoSrcSet, useSiteContent } from '../lib/content'
 
 const fadeUp = {
@@ -12,11 +12,9 @@ const fadeUp = {
 
 export default function About() {
   const { about, journey } = useSiteContent()
-  const timelineRef = useRef(null)
-  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ['start 80%', 'end 60%'] })
 
   return (
-    <section id="about" className="cv-auto py-28 relative overflow-hidden">
+    <section id="about" className="cv-auto py-28 relative overflow-hidden supports-[overflow:clip]:overflow-clip">
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionTitle index="01" eyebrow="About">
@@ -57,7 +55,7 @@ export default function About() {
               <div className="relative w-64 h-64 md:w-56 md:h-56 lg:w-80 lg:h-80">
                 <div className="border-spin relative w-full h-full rounded-[2.5rem] p-[3px] bg-dark-slate">
                   <div className="relative w-full h-full rounded-[2.3rem] overflow-hidden">
-                    <img src={about.photo} srcSet={photoSrcSet(about.photo)} sizes="(min-width: 1024px) 320px, (min-width: 768px) 224px, 256px" alt={`${PROFILE.fullName}, AI developer and entrepreneur from Harsola, Haryana`} title="Anuj Ror - AI Developer and Voice AI Builder from Haryana, India" width="640" height="640" loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 hover:scale-110" />
+                    <img src={about.photo} srcSet={photoSrcSet(about.photo)} sizes="(min-width: 1024px) 320px, (min-width: 768px) 224px, 256px" alt={`${PROFILE.fullName}, AI developer and entrepreneur from Kaithal, Haryana, India`} title="Anuj Ror - AI Developer and Voice AI Builder from Haryana, India" width="640" height="640" loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-tech-dark/70 via-transparent to-transparent" />
                     <div className="absolute bottom-4 left-4 right-4 glass rounded-xl px-4 py-2 text-sm text-white flex items-center gap-2" style={{ transform: 'translateZ(40px)' }}>
                       <span className="w-2 h-2 rounded-full bg-neon-green animate-pulse" />
@@ -97,37 +95,7 @@ export default function About() {
           </div>
         </motion.div>
 
-        <div className="max-w-3xl mx-auto">
-          <h3 className="text-2xl md:text-3xl font-exo font-bold text-white mb-10 text-center">
-            My journey
-          </h3>
-          <div ref={timelineRef} className="relative pl-10">
-            <div className="absolute left-[15px] top-0 bottom-0 w-[2px] bg-white/10 rounded-full" />
-            <motion.div
-              style={{ scaleY: scrollYProgress }}
-              className="absolute left-[15px] top-0 bottom-0 w-[2px] origin-top bg-white/40 rounded-full"
-            />
-            {journey.timeline.map((t, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 0.6, delay: 0.1 * i }}
-                className="relative mb-8 last:mb-0"
-              >
-                <div className="absolute -left-[33px] top-6 w-4 h-4 rounded-full bg-tech-dark border-2 border-white/30">
-                </div>
-                <div className="group glass rounded-2xl p-5 md:p-6 hover:border-white/20 transition-colors duration-300">
-                  <span className="inline-block font-mono text-sm text-neon-purple mb-2">
-                    {t.year}
-                  </span>
-                  <p className="text-white/90">{t.text}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+        <Journey timeline={journey.timeline} />
       </div>
     </section>
   )

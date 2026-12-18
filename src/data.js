@@ -4,14 +4,16 @@ export const PROFILE = {
   title: 'Anuj | AI Entrepreneur',
   heroType: 'I am Anuj',
   headline: 'I build voice AI agents & smart AI tools',
+  // Hero flip pad under the name: "I am a ___"
+  roles: ['Voice AI Builder', 'AI Developer', 'Web Developer', 'AI Tool Maker'],
   dreamer: '19-year-old Self-taught AI Developer',
-  from: 'from Harsola, Haryana',
-  location: 'Harsola, Kaithal, Haryana, India',
+  from: 'from Kaithal, India',
+  location: 'Kaithal, Haryana, India',
   photo: '/assets/anuj-ror-ai-developer-haryana.webp',
   aboutPhoto: '/assets/anuj-ror-profile-photo.webp',
   about: {
     paragraphs: [
-      "I grew up in Harsola, a small village in Haryana, where building artificial intelligence felt like a distant dream. I decided to learn it anyway.",
+      "I grew up in a small village in Kaithal, Haryana, where building artificial intelligence felt like a distant dream. I decided to learn it anyway.",
       "I'm a self-taught developer. Instead of a classroom, I learned from documentation, open-source code and a lot of late nights spent building, breaking and rebuilding projects.",
       "My main focus is real-time voice AI. My flagship project, AI Dost, is a voice companion that listens, understands and talks back naturally, built with LiveKit, Deepgram, OpenAI and ElevenLabs.",
       "I care about building technology that is genuinely useful: tools that save people time, solve real problems and feel human to use.",
@@ -25,14 +27,17 @@ export const PROFILE = {
     timeline: [
       {
         year: '2024',
+        title: 'Chose the self-taught path',
         text: 'Completed 10th grade and chose the self-taught path into technology.',
       },
       {
         year: '2025',
+        title: 'Found my passion: voice AI',
         text: 'Started building with AI models and APIs, and found my passion for real-time voice AI.',
       },
       {
         year: '2026',
+        title: 'Building five products',
         text: 'Building five products: AI Dost, Ozy Sneakers, IQ World, AI Caption Generator and Universal Downloader.',
       },
     ],
@@ -355,3 +360,48 @@ export const BLOG_POSTS = [
     ],
   },
 ]
+
+// "Websites for local businesses" section. No prices shown: every package is quoted on WhatsApp.
+export const WEBSITE_OFFER = {
+  freeSample: {
+    title: 'See your website before you pay',
+    text: "Send me your business name on WhatsApp. I'll design a free sample homepage for you. Only pay if you like it.",
+    message: "Hi Anuj, I'd like a free sample homepage for my business. Business name: ",
+  },
+  packages: [
+    {
+      name: 'Starter',
+      for: 'A simple one-page site to get you found on Google.',
+      features: [
+        '1-page website (about, services, gallery, contact)',
+        'Mobile-friendly and fast',
+        'WhatsApp & call buttons',
+        'Google Maps location',
+        'Live in 3–5 days',
+      ],
+    },
+    {
+      name: 'Business',
+      for: 'A full website for a growing school, shop or clinic.',
+      popular: true,
+      features: [
+        'Up to 5 pages',
+        'Enquiry / admission form to your email',
+        'Basic Google SEO setup',
+        'Photo gallery & reviews section',
+        'Live in 7 days',
+      ],
+    },
+    {
+      name: 'Pro',
+      for: 'Update your own content, plus a smart AI helper.',
+      features: [
+        'Everything in Business',
+        'Admin panel to edit text, photos & notices',
+        'AI chat assistant that answers customer questions',
+        'Blog / announcements page',
+        '1 month of free changes',
+      ],
+    },
+  ],
+}

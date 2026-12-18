@@ -16,6 +16,7 @@ const COLUMNS = [
       ['Skills', '/#skills'],
       ['Projects', '/#projects'],
       ['Services', '/#services'],
+      ['Business Websites', '/#websites'],
       ['Vision', '/#vision'],
     ],
   },
