@@ -20,7 +20,7 @@ function RollingYear({ value, className }) {
   }, [value])
 
   return (
-    <span className={`inline-flex overflow-hidden tabular-nums ${className}`} aria-label={value}>
+    <span className={`inline-flex overflow-hidden tabular-nums ${className}`} role="img" aria-label={String(value)}>
       {String(value).split('').map((d, k) => (
         <span key={k} className="relative inline-block" aria-hidden="true">
           <span className="invisible">0</span>

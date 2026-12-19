@@ -145,6 +145,16 @@ export function usePosts() {
   return useRemote('posts', BLOG_POSTS, async () => (await supabaseRest('posts?select=*&published=eq.true&order=published_at.desc')).map(postFromRow), preloaded.posts)
 }
 
+// Home page only needs which project has a blog story (repo id -> slug), not 100+ full posts
+export function usePostLinks() {
+  return useRemote(
+    'post-links',
+    BLOG_POSTS,
+    async () => (await supabaseRest('posts?select=slug,github_id&published=eq.true&github_id=not.is.null')).map((r) => ({ slug: r.slug, githubId: r.github_id })),
+    preloaded.posts,
+  )
+}
+
 export function useProjects() {
   return useRemote('projects', applyCopy(PROJECTS), async () => applyCopy((await supabaseRest('projects?select=*&published=eq.true&order=sort_order')).map(projectFromRow)))
 }

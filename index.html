@@ -23,19 +23,26 @@
     <meta name="theme-color" content="#0a0a0a" />
     <meta name="color-scheme" content="dark" />
 
-    <!-- Google Tag Manager -->
+    <!-- Google Tag Manager: loaded after the page is ready (first tap/scroll/key, or 8s after load),
+         so its ~480 KB of scripts never compete with the first paint on phones. Events pushed to
+         dataLayer before that are queued and still sent. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l !== 'dataLayer' ? '&l=' + l : '';
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', 'GTM-NMV94HH4');
+      (function (w, d) {
+        var done = false, evs = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+        function go() {
+          if (done) return;
+          done = true;
+          evs.forEach(function (e) { w.removeEventListener(e, go); });
+          var j = d.createElement('script');
+          j.async = true;
+          j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NMV94HH4';
+          d.head.appendChild(j);
+        }
+        evs.forEach(function (e) { w.addEventListener(e, go, { once: true, passive: true }); });
+        w.addEventListener('load', function () { setTimeout(go, 8000); });
+      })(window, document);
     </script>
     <!-- End Google Tag Manager -->
 

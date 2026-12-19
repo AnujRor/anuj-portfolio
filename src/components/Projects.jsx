@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, ChevronDown, Camera, ArrowRight, BookOpen, Github } from 'lucide-react'
-import { usePosts, useProjects } from '../lib/content'
+import { usePostLinks, useProjects } from '../lib/content'
 import { Link } from '../router'
 import { SectionTitle, SpotlightCard, Magnetic } from './fx'
 import AsciiReveal from './AsciiReveal'
@@ -19,7 +19,7 @@ const AUTOPLAY_MS = 3500
 
 export default function Projects() {
   const { data: PROJECTS } = useProjects()
-  const { data: posts } = usePosts()
+  const { data: posts } = usePostLinks()
   // Blog post the GitHub sync wrote for a project (same repo id)
   const storyOf = (project) => project.githubId && posts.find((p) => p.githubId === project.githubId)
   const [active, setActive] = useState({})
