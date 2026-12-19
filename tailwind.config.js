@@ -4,6 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
+        // white / black / grays read CSS variables so the desktop light mode (lamp pull chain) can flip them
+        white: 'rgb(var(--c-white) / <alpha-value>)',
+        black: 'rgb(var(--c-black) / <alpha-value>)',
+        gray: {
+          300: 'rgb(var(--c-gray-300) / <alpha-value>)',
+          400: 'rgb(var(--c-gray-400) / <alpha-value>)',
+          500: 'rgb(var(--c-gray-500) / <alpha-value>)',
+          700: 'rgb(var(--c-gray-700) / <alpha-value>)',
+        },
         'neon-blue': 'hsl(var(--neon-blue) / <alpha-value>)',
         'neon-purple': 'hsl(var(--neon-purple) / <alpha-value>)',
         'neon-green': 'hsl(var(--neon-green) / <alpha-value>)',

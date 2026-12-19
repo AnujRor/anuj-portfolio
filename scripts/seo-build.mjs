@@ -4,10 +4,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { loadEnv } from 'vite'
-import { BLOG_POSTS, PROFILE, PROJECTS } from '../src/data.js'
+import { BLOG_POSTS, PROFILE, PROJECTS, WEBSITE_OFFER } from '../src/data.js'
 import { asset } from '../src/lib/assets.js'
 import { parseContent } from '../src/lib/post-format.js'
-import { DEFAULT_SITE_URL, SITE, makeAbs, postMetaDescription, relatedPosts, routeSeo } from '../src/seo-core.js'
+import { DEFAULT_SITE_URL, SITE, makeAbs, postMetaDescription, relatedPosts, routeSeo, sameAs } from '../src/seo-core.js'
 
 const DIST = 'dist'
 const env = loadEnv('production', process.cwd(), '')
@@ -135,7 +135,7 @@ const postLinks = (posts) =>
 
 function homeBody({ posts, projects }) {
   return wrap(`
-    <h2>${esc(PROFILE.fullName)} — AI Developer &amp; Voice AI Builder from Haryana, India</h2>
+    <h2>${esc(PROFILE.fullName)} — AI &amp; Web Developer from Kaithal, Haryana, India</h2>
     <p>${esc(PROFILE.headline)}.</p>
     <h2>About</h2>
     ${PROFILE.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}
@@ -143,7 +143,12 @@ function homeBody({ posts, projects }) {
     <ul>${projects.map((p) => `<li><strong>${esc(p.title)}</strong>${p.tag ? ` (${esc(p.tag)})` : ''} — ${esc(p.description || '')}</li>`).join('')}</ul>
     <h2>Skills</h2>
     <p>${PROFILE.skills.map((s) => esc(s.name)).join(', ')}</p>
+    <h2>Websites for local businesses in Kaithal and across India</h2>
+    <p>${esc(PROFILE.fullName)} also designs and builds fast, mobile-friendly websites for schools, shops and clinics. ${esc(WEBSITE_OFFER.freeSample.text)}</p>
+    <ul>${WEBSITE_OFFER.packages.map((p) => `<li><strong>${esc(p.name)}</strong> — ${esc(p.for)}</li>`).join('')}</ul>
     ${posts.length ? `<h2>Latest from the blog</h2>${postLinks(posts.slice(0, 5))}` : ''}
+    <p>${esc(PROFILE.fullName)} is based in ${esc(PROFILE.location)}.</p>
+    <p>Find ${esc(PROFILE.name)} on: ${sameAs().map((h) => `<a href="${esc(h)}" rel="me">${esc(h.replace(/^https?:\/\/(www\.)?/, ''))}</a>`).join(' · ')}</p>
     <p><a href="/blog">Blog</a> · <a href="/#contact">Contact</a></p>`)
 }
 
@@ -285,6 +290,28 @@ ${[p.category, ...(p.tags || [])].filter(Boolean).map((c) => `      <category>${
 </rss>
 `
 writeFileSync(join(DIST, 'rss.xml'), rss)
+
+// ---------- llms.txt (a plain summary for AI search tools: ChatGPT, Perplexity, Gemini...) ----------
+const llms = `# ${PROFILE.fullName}
+
+> ${SITE.defaultDescription}
+
+${PROFILE.fullName} (${PROFILE.name}) is a 19-year-old self-taught AI and web developer based in ${PROFILE.location}. He builds real-time voice AI, AI tools and websites for local businesses.
+
+## Main pages
+- [Portfolio](${abs('/')}): about, projects, services, website packages and contact
+- [Blog](${abs('/blog')}): voice AI, AI agents and lessons from building AI products
+
+## Projects
+${content.projects.map((p) => `- ${p.title}${p.tag ? ` (${p.tag})` : ''}: ${(p.description || '').replace(/\s+/g, ' ').trim()}`).join('\n')}
+
+## Blog posts
+${posts.map((p) => `- [${p.title}](${abs(`/blog/${p.slug}`)}): ${postMetaDescription(p)}`).join('\n')}
+
+## Profiles
+${sameAs().map((h) => `- ${h}`).join('\n')}
+`
+writeFileSync(join(DIST, 'llms.txt'), llms)
 
 writeFileSync(
   join(DIST, 'robots.txt'),

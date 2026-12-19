@@ -171,5 +171,5 @@ export default function AsciiReveal({ src, padding = 8, cell = 6 }) {
   }, [src, padding, cell])
 
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 z-[3] pointer-events-none" />
+  return <canvas ref={canvasRef} aria-hidden="true" className="ascii-canvas absolute inset-0 z-[3] pointer-events-none" />
 }

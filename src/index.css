@@ -18,6 +18,49 @@
     --tech-dark: 0 0% 4%;
     --dark-slate: 0 0% 9%;
     --light-gray: 0 0% 72%;
+    /* rgb triples behind Tailwind's white / black / gray-* (see tailwind.config.js) */
+    --c-white: 255 255 255;
+    --c-black: 0 0 0;
+    --c-gray-300: 209 213 219;
+    --c-gray-400: 156 163 175;
+    --c-gray-500: 107 114 128;
+    --c-gray-700: 55 65 81;
+    --glass-bg: 0 0% 7%;
+  }
+
+  /* Light mode from the lamp pull chain (LampSwitch.jsx). Laptop/desktop screens only:
+     below 1024px the variables are never swapped, so phones always keep the dark design. */
+  @media (min-width: 1024px) {
+    html.theme-light {
+      color-scheme: light;
+      --border: 40 8% 76%;
+      --neon-blue: 0 0% 9%;
+      --neon-purple: 18 78% 46%;
+      --neon-green: 142 60% 34%;
+      --tech-dark: 40 14% 89%;
+      --dark-slate: 40 10% 83%;
+      --light-gray: 0 0% 30%;
+      --c-white: 12 12 12;
+      --c-black: 255 255 255;
+      --c-gray-300: 55 60 70;
+      --c-gray-400: 75 82 94;
+      --c-gray-500: 100 106 118;
+      --c-gray-700: 209 213 219;
+      --glass-bg: 40 16% 93%;
+    }
+    /* the project screenshot decode effect draws light glyphs for a dark page: invert it into dark ink */
+    html.theme-light .ascii-canvas {
+      filter: invert(1);
+    }
+    html.theme-light .grain::after {
+      opacity: 0.05;
+    }
+    /* a short colour cross-fade while the lamp switches */
+    html.theme-anim body,
+    html.theme-anim body *,
+    html.theme-anim body *::before {
+      transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease, filter 0.5s ease !important;
+    }
   }
 
   * {
@@ -168,7 +211,7 @@
 
 ::selection {
   background: hsl(var(--neon-purple) / 0.35);
-  color: #fff;
+  color: rgb(var(--c-white));
 }
 
 ::-webkit-scrollbar {
@@ -178,7 +221,7 @@
   background: hsl(var(--tech-dark));
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(0 0% 22%);
+  background: rgb(var(--c-white) / 0.2);
   border-radius: 8px;
 }
 
@@ -237,7 +280,7 @@
   border-radius: inherit;
   padding: 1px;
   /* static hairline instead of a spinning two-colour gradient */
-  background: hsl(0 0% 100% / 0.1);
+  background: rgb(var(--c-white) / 0.1);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -267,8 +310,8 @@
 
 /* Surface: flat, solid card instead of frosted glass */
 .glass {
-  background: hsl(0 0% 7%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: hsl(var(--glass-bg));
+  border: 1px solid rgb(var(--c-white) / 0.08);
 }
 
 /* Marquee */
@@ -288,7 +331,7 @@
 
 /* Outline text */
 .text-outline {
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+  -webkit-text-stroke: 1px rgb(var(--c-white) / 0.06);
   color: transparent;
 }
 
@@ -400,7 +443,7 @@ body.blog-mode ::-webkit-scrollbar-thumb {
 .perf-lite .glass {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: hsl(0 0% 7%);
+  background: hsl(var(--glass-bg));
 }
 .perf-lite .grain *,
 .perf-lite .grain *::before,

@@ -103,7 +103,7 @@ export default function Footer() {
                 const Icon = SOCIAL_ICONS[s.type] || Linkedin
                 return (
                   <li key={s.type}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 text-gray-400 hover:text-white transition-colors">
+                    <a href={s.href} target="_blank" rel="me noopener noreferrer" className="group inline-flex items-center gap-3 text-gray-400 hover:text-white transition-colors">
                       <span className="flex w-8 h-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] group-hover:border-neon-blue/50 group-hover:text-neon-blue transition-colors">
                         <Icon className="w-4 h-4" />
                       </span>

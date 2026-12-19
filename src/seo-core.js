@@ -13,11 +13,11 @@ export const DEFAULT_SITE_URL = 'https://anuj-portfolio-rho.vercel.app'
 export const SITE = {
   name: `${PROFILE.fullName} | AI Developer`,
   locale: 'en_IN',
-  // 54 characters: the name first (branded search), then the main keyword
-  defaultTitle: 'Anuj Ror | AI Developer & Voice AI Builder from Haryana',
-  // 155 characters
+  // 51 characters: the name first (branded search), then the two main services and the home town (local search)
+  defaultTitle: 'Anuj Ror | AI & Web Developer from Kaithal, Haryana',
+  // 154 characters
   defaultDescription:
-    'Anuj Ror is a self-taught AI developer from Haryana, India. He builds voice AI like AI Dost and uses AI for digital marketing that converts. See his work.',
+    'Anuj Ror is a self-taught AI and web developer from Kaithal, Haryana. He builds voice AI like AI Dost and fast websites for local businesses. See his work.',
   // Size of the default share image (public/og-image.png); other images get no size tags
   imageWidth: 1200,
   imageHeight: 630,
@@ -27,7 +27,11 @@ export const SITE = {
     'Voice AI, real-time AI agents and AI project breakdowns from Anuj Ror, a self-taught AI developer from Haryana, India. Practical lessons from building AI.',
   keywords: [
     'Anuj Ror',
+    'Anuj Ror Kaithal',
     'Anuj AI developer',
+    'Anuj web developer',
+    'web developer Kaithal',
+    'website designer Kaithal',
     'AI developer India',
     'AI developer Haryana',
     'voice AI developer',
@@ -74,11 +78,26 @@ export const personSchema = (siteUrl) => ({
   name: PROFILE.fullName,
   givenName: PROFILE.name,
   familyName: PROFILE.fullName.split(' ').slice(1).join(' '),
-  alternateName: [PROFILE.name, 'AnujRor', 'anuj_ror_13'],
+  alternateName: [PROFILE.name, 'AnujRor', 'Anuj Ror Kaithal', 'anuj_ror_13'],
   url: `${siteUrl}/`,
   image: makeAbs(siteUrl)(PROFILE.photo),
-  jobTitle: 'AI Developer & Voice AI Entrepreneur',
-  hasOccupation: { '@type': 'Occupation', name: 'AI Developer', occupationLocation: { '@type': 'Country', name: 'India' } },
+  jobTitle: 'AI Developer & Web Developer',
+  hasOccupation: [
+    { '@type': 'Occupation', name: 'AI Developer', occupationLocation: { '@type': 'Country', name: 'India' } },
+    { '@type': 'Occupation', name: 'Web Developer', occupationLocation: { '@type': 'City', name: 'Kaithal' } },
+  ],
+  homeLocation: { '@type': 'Place', name: 'Kaithal, Haryana, India' },
+  // Websites for local businesses, the service on the home page (no prices: quoted on WhatsApp)
+  makesOffer: {
+    '@type': 'Offer',
+    itemOffered: {
+      '@type': 'Service',
+      name: 'Website design and development for local businesses',
+      serviceType: 'Web development',
+      areaServed: [{ '@type': 'City', name: 'Kaithal' }, { '@type': 'State', name: 'Haryana' }, { '@type': 'Country', name: 'India' }],
+      provider: { '@id': `${siteUrl}/#person` },
+    },
+  },
   description: SITE.defaultDescription,
   nationality: { '@type': 'Country', name: 'India' },
   address: { '@type': 'PostalAddress', addressLocality: 'Kaithal', addressRegion: 'Haryana', addressCountry: 'IN' },
@@ -95,6 +114,10 @@ export const personSchema = (siteUrl) => ({
     'ElevenLabs',
     'Deepgram',
     'LiveKit',
+    'Web Development',
+    'React',
+    'Website Design',
+    'Search Engine Optimization',
   ],
   ...(sameAs().length ? { sameAs: sameAs() } : {}),
 })

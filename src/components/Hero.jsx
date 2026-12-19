@@ -35,7 +35,7 @@ export default function Hero({ ready = true }) {
 
             <motion.h1 variants={rise} className="font-exo text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-white leading-[0.95] mb-5">
               {PROFILE.fullName}
-              <span className="sr-only"> — AI Developer &amp; Voice AI Builder from Haryana, India</span>
+              <span className="sr-only"> — AI &amp; Web Developer from Kaithal, Haryana, India</span>
             </motion.h1>
 
             <motion.div variants={rise}>
@@ -82,10 +82,12 @@ export default function Hero({ ready = true }) {
               {/* Living ASCII portrait: black & white, no frame, focused on the face */}
               <AsciiPortrait
                 src={hero.photo}
+                // cut-out of the default photo for the light-mode dots (made with scripts/make-portrait-mask.py)
+                maskSrc={hero.photo === PROFILE.photo ? PROFILE.photo.replace(/\.webp$/, '-mask.webp') : ''}
                 srcSet={photoSrcSet(hero.photo)}
                 sizes="(min-width: 1024px) 400px, (min-width: 768px) 344px, 312px"
                 alt={`${PROFILE.fullName}, AI developer and voice AI builder from India`}
-                title="Anuj Ror - AI Developer and Voice AI Builder from Haryana, India"
+                title="Anuj Ror - AI and Web Developer from Kaithal, Haryana, India"
                 eager
                 replayEvery={20000}
                 active={ready}

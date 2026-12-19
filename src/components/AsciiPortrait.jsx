@@ -10,6 +10,8 @@ import { useEffect, useRef, useState } from 'react'
 const RAMP = " .'`^,:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
 const GLITCH = '01<>/\\|{}[]$#@%&*+=?!'
 const ENTER_MS = 1900
+// Light mode from the lamp pull chain (laptop/desktop only, same rule as index.css)
+const isLight = () => document.documentElement.classList.contains('theme-light') && window.innerWidth >= 1024
 
 const smooth = (a, b, x) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
@@ -26,7 +28,7 @@ function silhouette(x, y) {
   return Math.max(head, body) * bottom
 }
 
-export default function AsciiPortrait({ src, srcSet, sizes, alt, title, className = '', cell = 4, eager = false, delay = 300, active = true, zoom = 1, focusY = 0.5, replayEvery = 0 }) {
+export default function AsciiPortrait({ src, srcSet, sizes, alt, title, className = '', cell = 4, eager = false, delay = 300, active = true, zoom = 1, focusY = 0.5, replayEvery = 0, maskSrc = '' }) {
   const wrapRef = useRef(null)
   const canvasRef = useRef(null)
   const [failed, setFailed] = useState(false)
@@ -40,6 +42,8 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
     const coarse = window.matchMedia('(pointer: coarse)').matches
 
     let img = null
+    // optional cut-out of the person (white = person), used by the light-mode dots so the wall behind stays empty
+    let maskImg = null
     let grid = null
     let w = 0
     let h = 0
@@ -152,6 +156,23 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
         acc += hist[b]
         cdf[b] = acc / Math.max(1, count)
       }
+      // person mask sampled with the same crop as the photo (the mask may be smaller than the photo)
+      let person = null
+      if (maskImg) {
+        const k = maskImg.width / img.width
+        octx.clearRect(0, 0, cols * S, rows * S)
+        octx.drawImage(maskImg, sx * k, sy * k, sw * k, sh * k, 0, 0, cols * S, rows * S)
+        const md = octx.getImageData(0, 0, cols * S, rows * S).data
+        person = new Float32Array(n)
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            let sum = 0
+            for (let dy = 0; dy < S; dy++) for (let dx = 0; dx < S; dx++) sum += md[((y * S + dy) * cols * S + (x * S + dx)) * 4]
+            person[y * cols + x] = sum / (S * S * 255)
+          }
+        }
+      }
+      const ink = new Float32Array(n)
       for (let i = 0; i < n; i++) {
         const eq = cdf[Math.min(BINS - 1, (enh[i] * BINS) | 0)]
         let v = eq * 0.6 + enh[i] * 0.4
@@ -160,10 +181,13 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
         // portrait melts into the page instead of sitting in a box
         const nx = ((i % cols) + 0.5) / cols
         const ny = (Math.floor(i / cols) + 0.5) / rows
-        lum[i] = v * silhouette(nx, ny)
+        const s = silhouette(nx, ny)
+        lum[i] = v * s
+        // light mode: how dark this spot of the photo is (hair, eyes, shadows = big black dots)
+        ink[i] = (1 - v) * (person ? person[i] : s)
       }
 
-      grid = { cols, rows, lum, mask, arrive: new Float32Array(n), glitch: new Uint8Array(n) }
+      grid = { cols, rows, lum, ink, mask, arrive: new Float32Array(n), glitch: new Uint8Array(n) }
       shuffleEntrance()
     }
 
@@ -196,7 +220,11 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
 
     const draw = (t) => {
       if (!grid) return
-      const { cols, rows, lum, mask, arrive, glitch } = grid
+      const { cols, rows, lum, ink, mask, arrive, glitch } = grid
+      // On the light page the portrait is a halftone of black dots: dot size follows how dark the photo is
+      const light = isLight()
+      const dotR = Math.min(w / cols, h / rows) * 0.62
+      const dots = new Path2D() // settled dots are filled together in one go
       const cw = w / cols
       const ch = h / rows
       ctx.clearRect(0, 0, w, h)
@@ -219,7 +247,7 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
           // entrance progress for this cell: 0 = not here yet, 1 = settled
           const e = p >= 1.2 ? 1 : Math.min(1, Math.max(0, (p - arrive[i]) / 0.35))
           if (e <= 0) continue
-          let b = lum[i]
+          let b = light ? ink[i] : lum[i]
           let px = x * cw + cw / 2
           let py = y * ch
           // fly in from the right, easing out
@@ -241,6 +269,22 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
           b = Math.min(1, Math.max(0, b))
           if (b < 0.04 && near === 0) continue
 
+          if (light) {
+            const r = dotR * Math.sqrt(b) // dot area, not radius, matches the darkness
+            if (r < 0.35) continue
+            const cy = py + ch / 2
+            if (e < 1) {
+              ctx.fillStyle = `rgba(14,14,14,${e})`
+              ctx.beginPath()
+              ctx.arc(px, cy, r, 0, Math.PI * 2)
+              ctx.fill()
+            } else {
+              dots.moveTo(px + r, cy)
+              dots.arc(px, cy, r, 0, Math.PI * 2)
+            }
+            continue
+          }
+
           let char
           if (e < 1 || near > 0.2) {
             if (Math.random() < 0.2) glitch[i] = (Math.random() * GLITCH.length) | 0
@@ -254,6 +298,10 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
           ctx.fillStyle = `rgba(${g},${g},${g},${Math.min(1, (0.15 + b * 0.95) * e)})`
           ctx.fillText(char, px, py)
         }
+      }
+      if (light) {
+        ctx.fillStyle = 'rgb(14,14,14)'
+        ctx.fill(dots)
       }
     }
 
@@ -303,6 +351,18 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
     }
     image.onerror = () => setFailed(true)
     image.src = src
+    // the mask only matters on laptop/desktop widths, where light mode exists
+    if (maskSrc && window.innerWidth >= 1024) {
+      const m = new Image()
+      m.decoding = 'async'
+      m.onload = () => {
+        maskImg = m
+        if (!img) return
+        sample()
+        if (reduceMotion || startAt !== Infinity) draw(performance.now())
+      }
+      m.src = maskSrc
+    }
 
     // Replay the entrance every `replayEvery` ms, but only when someone can see it
     // (portrait on screen, tab in front), so it never burns battery in the background.
@@ -329,7 +389,14 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
     }
     if (!reduceMotion) raf = requestAnimationFrame(loop)
 
+    // Lamp pull chain switched the page colours: repaint the finished portrait in the new style
+    const themeWatch = new MutationObserver(() => {
+      if (reduceMotion || startAt !== Infinity) draw(performance.now())
+    })
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+
     return () => {
+      themeWatch.disconnect()
       cancelAnimationFrame(raf)
       clearTimeout(timer)
       clearInterval(replay)
@@ -338,7 +405,7 @@ export default function AsciiPortrait({ src, srcSet, sizes, alt, title, classNam
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', onLeave)
     }
-  }, [src, cell, delay, active, zoom, focusY, replayEvery])
+  }, [src, maskSrc, cell, delay, active, zoom, focusY, replayEvery])
 
   return (
     <div ref={wrapRef} className={`relative w-full h-full ${className}`}>

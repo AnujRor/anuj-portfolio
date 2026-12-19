@@ -32,7 +32,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Anuj on WhatsApp"
-      className={`fixed bottom-5 right-5 z-[65] inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0a0a0a]/90 pl-3 pr-4 py-2.5 text-sm font-medium text-white hover:border-white/40 transition-all duration-300 ${
+      className={`fixed bottom-5 right-5 z-[65] inline-flex items-center gap-2 rounded-full border border-white/15 bg-tech-dark/90 pl-3 pr-4 py-2.5 text-sm font-medium text-white hover:border-white/40 transition-all duration-300 ${
         show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
       }`}
     >

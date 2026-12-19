@@ -5,6 +5,7 @@ import Hero from './components/Hero'
 import Footer from './components/Footer'
 import Preloader from './components/Preloader'
 import WhatsAppButton from './components/WhatsAppButton'
+import LampSwitch from './components/LampSwitch'
 import { Link, scrollToId, usePath } from './router'
 import { useRouteSeo } from './seo'
 import { useProjects } from './lib/content'
@@ -74,6 +75,31 @@ export default function App() {
     requestAnimationFrame(() => scrollToId(window.location.hash.slice(1), 'instant'))
   }, [sectionsReady])
 
+  // Light mode (lamp pull chain) belongs to the portfolio home page only: the blog keeps its own
+  // light palette and the admin/404 pages stay dark. The CSS also limits it to laptop/desktop widths.
+  const [light, setLight] = useState(() => {
+    try {
+      return localStorage.getItem('theme') === 'light'
+    } catch {
+      return false
+    }
+  })
+  const onHomePage = !isBlog && !isAdmin && (path === '/' || path === '/index.html')
+  useEffect(() => {
+    document.documentElement.classList.toggle('theme-light', light && onHomePage)
+  }, [light, onHomePage])
+  const toggleLight = () => {
+    const root = document.documentElement
+    root.classList.add('theme-anim')
+    setTimeout(() => root.classList.remove('theme-anim'), 650)
+    setLight((v) => {
+      try {
+        localStorage.setItem('theme', v ? 'dark' : 'light')
+      } catch {}
+      return !v
+    })
+  }
+
   // Any other path is a 404 (Vercel serves 404.html for it with a real 404 status)
   const isHome = path === '/' || path === '/index.html'
   const isNotFound = !isHome && !isBlog && !isAdmin
@@ -123,6 +149,7 @@ export default function App() {
       <AnimatePresence>{loading && <Preloader key="preloader" />}</AnimatePresence>
       <div className="overflow-hidden supports-[overflow:clip]:overflow-clip grain relative">
         <ScrollProgress />
+        <LampSwitch on={light} onToggle={toggleLight} />
         <Navbar path={path} sectionsReady={sectionsReady} />
         <main className="relative z-10 min-h-screen">
           <Hero ready={!loading} />
