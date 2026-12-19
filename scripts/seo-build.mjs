@@ -4,7 +4,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { loadEnv } from 'vite'
-import { BLOG_POSTS, PROFILE, PROJECTS, WEBSITE_OFFER } from '../src/data.js'
+import { BLOG_POSTS, PROFILE, PROJECTS, PROJECT_COPY, WEBSITE_OFFER } from '../src/data.js'
 import { asset } from '../src/lib/assets.js'
 import { parseContent } from '../src/lib/post-format.js'
 import { DEFAULT_SITE_URL, SITE, makeAbs, postMetaDescription, relatedPosts, routeSeo, sameAs } from '../src/seo-core.js'
@@ -49,8 +49,21 @@ async function fetchTable(table, query) {
   return res.json()
 }
 
+// Same short copy the site shows (see withShortCopy in src/lib/content.js)
+function shortCopy(list) {
+  return list
+    .map((p) => {
+      const keys = [p.githubName, p.title].filter(Boolean).map((k) => String(k).toLowerCase())
+      const c = PROJECT_COPY.find((x) => x.match.some((m) => keys.includes(m)))
+      if (!c) return p
+      if (c.hide) return null
+      return { ...p, tag: c.tag, description: c.summary, longDescription: c.summary, techStack: c.techStack }
+    })
+    .filter(Boolean)
+}
+
 async function loadContent() {
-  if (!env.VITE_SUPABASE_URL || !env.VITE_SUPABASE_ANON_KEY) return { posts: BLOG_POSTS, projects: PROJECTS, source: 'data.js' }
+  if (!env.VITE_SUPABASE_URL || !env.VITE_SUPABASE_ANON_KEY) return { posts: BLOG_POSTS, projects: shortCopy(PROJECTS), source: 'data.js' }
   try {
     const [postRows, projectRows] = await Promise.all([
       fetchTable('posts', 'select=*&published=eq.true&order=published_at.desc'),
@@ -71,12 +84,12 @@ async function loadContent() {
         date: r.published_at,
         updatedAt: r.updated_at?.slice(0, 10),
       })),
-      projects: projectRows.map((r) => ({ title: r.title, tag: r.tag, description: r.description, longDescription: r.long_description, techStack: r.tech_stack || [], demoLink: r.demo_link })),
+      projects: shortCopy(projectRows.map((r) => ({ title: r.title, githubName: r.github_name, tag: r.tag, description: r.description, longDescription: r.long_description, techStack: r.tech_stack || [], demoLink: r.demo_link }))),
       source: 'Supabase',
     }
   } catch (err) {
     console.warn(`⚠️  Supabase fetch failed (${err.message}); using data.js content for SEO pages.`)
-    return { posts: BLOG_POSTS, projects: PROJECTS, source: 'data.js (fallback)' }
+    return { posts: BLOG_POSTS, projects: shortCopy(PROJECTS), source: 'data.js (fallback)' }
   }
 }
 

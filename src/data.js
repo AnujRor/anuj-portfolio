@@ -405,3 +405,90 @@ export const WEBSITE_OFFER = {
     },
   ],
 }
+
+// Short, hand-written project copy, written from each repo's README. It is applied on top of
+// whatever GitHub sync / admin saved (see projectFromRow), so the sync can't bring back the long
+// README text. Every project gets the same shape: ~2 sentences, 4 features, 4 tools.
+// Matched by GitHub repo name or title (lowercase). `hide: true` keeps a row off the site.
+export const PROJECT_COPY = [
+  {
+    match: ['ai-dost', 'ai dost'],
+    tag: 'Flagship',
+    summary:
+      'A Hindi AI friend you can chat with. It explains bills, notices and tough topics in simple words, helps you reply to messages, and is there for a heart-to-heart chat.',
+    features: [
+      'Replies in the language you write in',
+      'Explains bills and notices simply',
+      'Ask questions by sending a photo',
+      'Voice input and read-aloud answers',
+    ],
+    techStack: ['React', 'TypeScript', 'Express', 'Groq AI'],
+  },
+  {
+    match: ['myportfoliochatbot', 'portfolio chat bot'],
+    tag: 'AI Chatbot',
+    summary:
+      'An AI assistant that answers questions about me: my story, projects, skills and how to reach me. It replies in English, Hindi or Hinglish and only uses verified info.',
+    features: [
+      'Answers in English, Hindi or Hinglish',
+      'Only uses verified portfolio info',
+      'One-tap suggested questions',
+      'Chat history stays in your browser',
+    ],
+    techStack: ['React', 'TypeScript', 'Express', 'Groq AI'],
+  },
+  {
+    match: ['shoeswebsite', 'ozy sneakers'],
+    tag: 'E-Commerce',
+    summary:
+      'An online sneaker store where you can browse shoes by brand and category, open product pages and add them to a cart. A built-in AI assistant answers shoppers in Hinglish.',
+    features: [
+      'Search and filter by brand and category',
+      'Product pages, gallery and cart',
+      'AI shopping assistant chatbot',
+      'Mobile-friendly storefront',
+    ],
+    techStack: ['React', 'TypeScript', 'Express', 'Groq AI'],
+  },
+  {
+    match: ['iq-world', 'iq world'],
+    tag: 'Game',
+    summary:
+      'A word puzzle game with 200 levels. You get jumbled letters and have to find the hidden word, with 3 lives and 3 hints in every level. Words get longer as you go.',
+    features: [
+      '200 levels with 3 to 6-letter words',
+      '3 lives and 3 hints per level',
+      'Colour clues for every guess',
+      'Music, sound and vibration settings',
+    ],
+    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+  },
+  {
+    match: ['caption-genrate-', 'ai caption generator'],
+    tag: 'AI Tool',
+    summary:
+      'Upload a video and get animated captions automatically. Google Gemini writes down the speech word by word in Hindi, Hinglish, English and 25+ languages, then you style and export.',
+    features: [
+      'Auto captions in 25+ languages',
+      'Karaoke, pop and bounce styles',
+      'Edit caption text and timing',
+      'Export as MP4 or SRT file',
+    ],
+    techStack: ['React', 'TypeScript', 'Google Gemini', 'FFmpeg'],
+  },
+  {
+    match: ['video-downloder', 'universal downloader'],
+    tag: 'Utility',
+    summary:
+      'Paste a video link from YouTube, Instagram or other sites and get a direct download link. It shows the title and thumbnail first and picks the best quality it can find.',
+    features: [
+      'Works with YouTube, Instagram and more',
+      'Shows title and thumbnail first',
+      'Picks the best quality automatically',
+      'Backup option if a site blocks it',
+    ],
+    techStack: ['React', 'TypeScript', 'Express', 'yt-dlp'],
+  },
+  // GitHub profile README, not a project
+  { match: ['anujror'], hide: true },
+]

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BLOG_POSTS, PROFILE, PROJECTS } from '../data'
+import { BLOG_POSTS, PROFILE, PROJECTS, PROJECT_COPY } from '../data'
 import { asset } from './assets'
 import { blocksToText, parseContent } from './post-format'
 
@@ -30,6 +30,19 @@ export const postFromRow = (r) => ({
   published: r.published,
 })
 
+// Hand-written short copy (data.js PROJECT_COPY) wins over the long README text from GitHub sync
+const copyFor = (p) => {
+  const keys = [p.githubName, p.title].filter(Boolean).map((k) => String(k).toLowerCase())
+  return PROJECT_COPY.find((c) => c.match.some((m) => keys.includes(m)))
+}
+export const withShortCopy = (p) => {
+  const c = copyFor(p)
+  if (!c) return p
+  if (c.hide) return null
+  return { ...p, tag: c.tag, description: c.summary, longDescription: c.summary, features: c.features, techStack: c.techStack }
+}
+const applyCopy = (list) => list.map(withShortCopy).filter(Boolean)
+
 export const projectFromRow = (r) => ({
   id: r.id,
   title: r.title,
@@ -43,6 +56,7 @@ export const projectFromRow = (r) => ({
   repoLink: r.repo_link || '',
   status: r.status || '',
   githubId: r.github_id || null,
+  githubName: r.github_name || '',
 })
 
 // Static data.js content converted to table rows (used by the admin "import" button)
@@ -132,7 +146,7 @@ export function usePosts() {
 }
 
 export function useProjects() {
-  return useRemote('projects', PROJECTS, async () => (await supabaseRest('projects?select=*&published=eq.true&order=sort_order')).map(projectFromRow))
+  return useRemote('projects', applyCopy(PROJECTS), async () => applyCopy((await supabaseRest('projects?select=*&published=eq.true&order=sort_order')).map(projectFromRow)))
 }
 
 // ---------- Editable site sections (admin "img" page) ----------
